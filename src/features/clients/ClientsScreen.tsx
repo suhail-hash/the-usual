@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 import { t } from '../../shared/i18n/t'
 import { Button } from '../../shared/ui/Button'
 import { Icon } from '../../shared/ui/Icon'
+import { BackupReminder } from '../backup/BackupReminder'
 import { probablyNext } from '../cuts/cutRules'
 import { ClientGrid } from './components/ClientGrid'
 import { EmptyClients } from './components/EmptyClients'
@@ -31,7 +32,18 @@ export function ClientsScreen() {
         <SearchPanel clients={clients} inputRef={searchInput} onClose={() => setSearching(false)} />
       ) : (
         <>
-          <h1 className="py-2 text-[2rem] leading-tight">{t('clients.title')}</h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="py-2 text-[2rem] leading-tight">{t('clients.title')}</h1>
+            <button
+              type="button"
+              aria-label={t('settings.title')}
+              onClick={() => navigate('/settings')}
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-white"
+            >
+              <Icon name="settings" />
+            </button>
+          </div>
+          {clients && <BackupReminder clients={clients.map(({ client }) => client)} />}
           {clients?.length === 0 && <EmptyClients />}
           {clients && clients.length > 0 && (
             <>

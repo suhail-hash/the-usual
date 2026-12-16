@@ -5,6 +5,7 @@ import { NewClientScreen } from '../features/clients/NewClientScreen'
 import { CutFormScreen } from '../features/cuts/CutFormScreen'
 import { PastCutsScreen } from '../features/cuts/PastCutsScreen'
 import { UsualScreen } from '../features/cuts/UsualScreen'
+import { SettingsScreen } from '../features/settings/SettingsScreen'
 import { UpdateBanner } from './UpdateBanner'
 
 // Addresses use # because GitHub Pages cannot send unknown paths back to the app.
@@ -24,6 +25,7 @@ const router = createHashRouter([
       { path: '/clients/:clientId/cuts', element: <PastCutsScreen /> },
       { path: '/clients/:clientId/cuts/new', element: <CutFormScreen /> },
       { path: '/clients/:clientId/cuts/:cutId', element: <CutFormScreen /> },
+      { path: '/settings', element: <SettingsScreen /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

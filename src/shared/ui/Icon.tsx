@@ -41,6 +41,15 @@ const shapes = {
     </>
   ),
   clipper: <path d="M7 9h10l-1 11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1L7 9Zm0 0V5m3.3 4V5m3.4 4V5M17 9V5m-5 8v3" />,
+  settings: (
+    <>
+      <path d="M4 8h9m6 0h1M4 16h1m6 0h9" />
+      <circle cx="16" cy="8" r="3" />
+      <circle cx="8" cy="16" r="3" />
+    </>
+  ),
+  save: <path d="M12 4v11m-4-4 4 4 4-4M5 20h14" />,
+  restore: <path d="M12 15V4M8 8l4-4 4 4M5 20h14" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof shapes

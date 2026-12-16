@@ -1,6 +1,6 @@
 # The Usual: plan for version 1
 
-Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestone 3 works on the computer.
+Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestone 3 is online. Milestone 4 is being tested on the phone.
 Design: private Figma file "The Usual".
 Look to build: `design/new-look/index.html`. It replaces the Figma version of home, the usual and photos, and sets the style for the other screens.
 
@@ -100,7 +100,7 @@ src/
 Rules:
 1. Screens never import Dexie or a repository. They use hooks.
 2. `shared/` never imports from `features/`.
-3. `clients` may use `cuts`, never the other way round. `backup` works on the database as a whole.
+3. `clients` may use `cuts`, never the other way round. `backup` works on the database as a whole. `clients` and `settings` may show its parts.
 4. Something moves to `shared/` only when a second feature needs it.
 
 Left out on purpose: Redux or another state library (Dexie's live queries already refresh the screens), dependency injection, and extra "clean architecture" layers. They solve problems this app does not have.
