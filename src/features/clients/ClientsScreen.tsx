@@ -7,6 +7,7 @@ import { Icon } from '../../shared/ui/Icon'
 import { BackupReminder } from '../backup/BackupReminder'
 import { probablyNext } from '../cuts/cutRules'
 import { SampleBanner } from '../samples/SampleBanner'
+import { VersionText } from '../samples/VersionText'
 import { ClientGrid } from './components/ClientGrid'
 import { EmptyClients } from './components/EmptyClients'
 import { NextClientHero } from './components/NextClientHero'
@@ -58,9 +59,7 @@ export function ClientsScreen() {
               <ClientGrid clients={clients} />
             </>
           )}
-          <p className="mt-8 text-center text-sm text-muted">
-            {t('app.version')} {__APP_VERSION__}
-          </p>
+          <VersionText />
         </>
       )}
 

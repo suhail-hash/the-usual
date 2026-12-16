@@ -16,6 +16,10 @@ test('samples stay out of backups and leave nothing behind', async () => {
   expect(backup.clients.map((client) => client.name)).toEqual(['Real'])
   expect([backup.cuts.length, backup.photos.length]).toEqual([1, 1])
 
+  await addSamples(100)
+  expect(await db.clients.count()).toBe(101)
+  expect(new Set((await db.clients.toArray()).map((client) => client.name)).size).toBe(101)
+
   await removeSamples()
   expect([await db.clients.count(), await db.cuts.count(), await db.photos.count()]).toEqual([1, 1, 1])
 })

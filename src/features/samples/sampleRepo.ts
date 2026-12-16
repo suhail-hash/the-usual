@@ -51,12 +51,34 @@ const PEOPLE: Person[] = [
   },
 ]
 
-export async function addSamples() {
+const FIRST = ['Adam', 'Bilal', 'Carlos', 'David', 'Emre', 'Felix', 'Hassan', 'Ivan', 'Karim', 'Leon']
+const LAST = ['Aydin', 'Becker', 'Costa', 'Farouk', 'Haddad', 'Klein', 'Nasser', 'Novak', 'Silva', 'Yilmaz']
+
+/** The four people above, then as many more as asked for, with regular visits. */
+function makePeople(count: number): Person[] {
+  return Array.from({ length: count }, (_, i) => {
+    const person = PEOPLE[i % PEOPLE.length]!
+    if (i < PEOPLE.length) return person
+    const every = 14 + (i % 4) * 7
+    const last = 1 + (i % 40)
+    return {
+      ...person,
+      name: `${FIRST[i % 10]} ${LAST[Math.floor(i / 10) % 10]}`,
+      daysAgo: Array.from({ length: 6 }, (_, visit) => last + visit * every),
+    }
+  })
+}
+
+export function hasSamples(): Promise<boolean> {
+  return db.clients.where('id').startsWith(SAMPLE).count().then((count) => count > 0)
+}
+
+export async function addSamples(count = PEOPLE.length) {
   const clients: Client[] = []
   const cuts: Cut[] = []
   const photos: StoredPhoto[] = []
 
-  for (const [index, { name, photos: sides, daysAgo, settings }] of PEOPLE.entries()) {
+  for (const [index, { name, photos: sides, daysAgo, settings }] of makePeople(count).entries()) {
     const clientId = SAMPLE + index
     const photoIds: Cut['photoIds'] = {}
     for (const [side, url] of Object.entries(sides)) {

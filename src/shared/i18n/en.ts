@@ -182,6 +182,8 @@ export const en = {
   'tour.settings': 'Your clients exist only on this phone. Save a backup in here now and then. Marcus and the other made-up clients leave now.',
 
   'samples.add': 'Try it with sample clients',
+  'samples.removeAll': 'Remove sample clients',
+  'samples.hint': 'Made-up people for trying things out. They’re never in a backup.',
   'samples.here': 'Some of these clients are made up.',
   'samples.remove': 'Remove them',
 } satisfies Record<string, Text>

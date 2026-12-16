@@ -184,6 +184,8 @@ export const de: Record<TextKey, Text> = {
   'tour.settings': 'Deine Kunden gibt es nur auf diesem Handy. Speichere hier ab und zu ein Backup. Marcus und die anderen erfundenen Kunden verschwinden jetzt.',
 
   'samples.add': 'Mit Beispielkunden ausprobieren',
+  'samples.removeAll': 'Beispielkunden entfernen',
+  'samples.hint': 'Erfundene Leute zum Ausprobieren. Sie landen nie in einem Backup.',
   'samples.here': 'Einige dieser Kunden sind erfunden.',
   'samples.remove': 'Entfernen',
 }

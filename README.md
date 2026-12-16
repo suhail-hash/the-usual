@@ -16,7 +16,7 @@ A regular sits down and says "like always". The barber doesn't remember what tha
 
 Only on the phone. There is no server, no login and no tracking, so nobody else can see the clients, and nobody else can bring them back either. Save a backup in the settings and keep the file somewhere else. The file isn't encrypted, so keep it private.
 
-To try the app without real people, choose "Try it with sample clients". Their faces are made by AI.
+To try the app without real people, choose "Try it with sample clients". Their faces are made by AI. To see how the app copes with a full shop, tap the version number on the home screen five times quickly: that loads 100 of them.
 
 ## Run it
 

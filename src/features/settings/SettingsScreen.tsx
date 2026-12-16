@@ -5,6 +5,7 @@ import { LanguageChoice } from '../../shared/ui/LanguageChoice'
 import { Screen } from '../../shared/ui/Screen'
 import { useGoBack } from '../../shared/ui/useGoBack'
 import { BackupSection } from '../backup/BackupSection'
+import { SampleRow } from '../samples/SampleRow'
 import { useStartTour } from '../welcome/useStartTour'
 
 export function SettingsScreen() {
@@ -17,15 +18,18 @@ export function SettingsScreen() {
           <LanguageChoice />
         </section>
         <BackupSection />
-        <button
-          type="button"
-          onClick={start}
-          disabled={starting}
-          className="flex min-h-15 items-center justify-between rounded-[1.375rem] bg-white px-4 font-semibold"
-        >
-          {t('guide.open')}
-          <Icon name="forward" className="size-5 text-muted" />
-        </button>
+        <div className="divide-y divide-line rounded-[1.375rem] bg-white">
+          <button
+            type="button"
+            onClick={start}
+            disabled={starting}
+            className="flex min-h-15 w-full items-center justify-between px-4 text-start font-semibold"
+          >
+            {t('guide.open')}
+            <Icon name="forward" className="size-6 text-green-600" />
+          </button>
+          <SampleRow />
+        </div>
         <ErrorMessage>{problem}</ErrorMessage>
       </div>
     </Screen>
