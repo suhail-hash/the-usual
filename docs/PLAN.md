@@ -1,6 +1,6 @@
 # The Usual: plan for version 1
 
-Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestone 3 is online. Milestone 4 is being tested on the phone.
+Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestones 3 and 4 are online and work on the phone. Milestone 5 is being tested on the phone.
 Design: private Figma file "The Usual".
 Look to build: `design/new-look/index.html`. It replaces the Figma version of home, the usual and photos, and sets the style for the other screens.
 

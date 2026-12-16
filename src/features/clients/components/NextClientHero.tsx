@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { daysAgo } from '../../../shared/i18n/daysAgo'
+import { daysAgoInText } from '../../../shared/i18n/daysAgo'
 import { t } from '../../../shared/i18n/t'
 import { SavedPhoto } from '../../../shared/photos/SavedPhoto'
 import { AREAS } from '../../../shared/db/db'
@@ -22,7 +22,7 @@ export function NextClientHero({ summary }: { summary: ClientSummary }) {
       <span className="absolute inset-x-4 bottom-4 block">
         <span dir="auto" className="block truncate font-display text-[2rem] leading-tight font-bold">{client.name}</span>
         {lastCutAt && intervalDays && (
-          <span className="block text-green-200">{t('clients.next.detail', { days: intervalDays, ago: daysAgo(lastCutAt).toLowerCase() })}</span>
+          <span className="block text-green-200">{t('clients.next.detail', { count: intervalDays, ago: daysAgoInText(lastCutAt) })}</span>
         )}
         {areas.length > 0 && (
           <span className="mt-3 flex gap-2">

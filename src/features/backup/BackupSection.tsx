@@ -1,5 +1,6 @@
-import { daysAgo } from '../../shared/i18n/daysAgo'
+import { daysAgoInText } from '../../shared/i18n/daysAgo'
 import { formatDate } from '../../shared/i18n/formatDate'
+import { formatNumber } from '../../shared/i18n/formatNumber'
 import { t } from '../../shared/i18n/t'
 import { Button } from '../../shared/ui/Button'
 import { ErrorMessage } from '../../shared/ui/ErrorMessage'
@@ -41,7 +42,7 @@ export function BackupSection() {
               {preparing
                 ? t('backup.preparing')
                 : backup.lastBackupAt
-                  ? t('backup.last', { ago: daysAgo(backup.lastBackupAt).toLowerCase() })
+                  ? t('backup.last', { ago: daysAgoInText(backup.lastBackupAt) })
                   : t('backup.never')}
             </span>
           </span>
@@ -76,7 +77,7 @@ export function BackupSection() {
       <Sheet title={t('backup.ready')} open={!!file} onClose={() => file && backup.cancel()}>
         {file && (
           <>
-            <p className="pb-2 text-lg text-muted">{t('backup.ready.text', { size: Math.max(0.1, Math.round(file.size / 100_000) / 10) })}</p>
+            <p className="pb-2 text-lg text-muted">{t('backup.ready.text', { size: formatNumber(Math.max(0.1, file.size / 1_000_000)) })}</p>
             <Button icon="save" onClick={() => backup.handOver(file)}>
               {canShare(file) ? t('backup.store') : t('backup.download')}
             </Button>

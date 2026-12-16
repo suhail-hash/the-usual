@@ -20,7 +20,8 @@ export default defineConfig({
       workbox: {
         // Everything listed here is stored on the phone at install time.
         globPatterns: ['**/*.{js,css,html,woff2,svg,png}'],
-        globIgnores: ['**/*vietnamese*'],
+        // Alexandria is only used for Arabic letters. The other two fonts cover the rest.
+        globIgnores: ['**/*vietnamese*', '**/alexandria-latin*'],
       },
       manifest: {
         name: 'The Usual',

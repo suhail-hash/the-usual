@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/figtree';
+@import '@fontsource-variable/alexandria';
 
 /* Colours and fonts from the design. Each one becomes a class, e.g. bg-green-600. */
 @theme {
@@ -20,8 +21,8 @@
   --color-coral: #b83a22;
   --color-coral-soft: #fceae5;
 
-  --font-sans: 'Figtree Variable', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', 'Alexandria Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Alexandria Variable', system-ui, sans-serif;
 }
 
 @layer base {
@@ -31,6 +32,22 @@
   }
   h1, h2, h3 {
     @apply font-display font-bold tracking-tight text-balance;
+  }
+  /* Arabic letters are joined, so squeezing them together breaks the words. */
+  :lang(ar):is(h1, h2, h3) {
+    letter-spacing: normal;
+  }
+  /* dir="auto" orders the letters of a name. Its side still follows the app, so cards stay tidy. */
+  [dir='auto']:not(input, textarea) {
+    text-align: left;
+  }
+  [dir='rtl'] [dir='auto']:not(input, textarea) {
+    text-align: right;
+  }
+  /* Room for tall Arabic letters, which a cut-off line would otherwise clip. */
+  .truncate {
+    padding-block: 0.15em;
+    margin-block: -0.15em;
   }
   :focus-visible {
     @apply outline-3 outline-offset-2 outline-green-400;

@@ -89,5 +89,5 @@ function GuardStepper({ label, guard, onChange }: { label: string; guard: number
     const next = nextGuard(guard, by)
     return next === undefined ? undefined : () => onChange(next)
   }
-  return <Stepper label={`${label}, ${formatGuardLength(guard)}`} value={formatGuard(guard)} onLess={step(-1)} onMore={step(1)} />
+  return <Stepper label={label + t('list.comma') + formatGuardLength(guard)} value={formatGuard(guard)} onLess={step(-1)} onMore={step(1)} />
 }

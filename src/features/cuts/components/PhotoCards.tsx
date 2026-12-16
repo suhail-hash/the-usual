@@ -19,7 +19,7 @@ export function PhotoCards({ name, photos }: Props) {
     if (!photo) return []
     const label = t(`side.${side}`)
     // A photo from another visit says so, because the cut may have looked different.
-    return { id: photo.photoId, label: photo.takenAt ? `${label}, ${formatDate(photo.takenAt)}` : label }
+    return { id: photo.photoId, label: photo.takenAt ? label + t('list.comma') + formatDate(photo.takenAt) : label }
   })
   if (shown.length === 0) return null
 

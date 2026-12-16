@@ -1,4 +1,5 @@
 import type { Area, CutValue } from '../../shared/db/db'
+import { formatNumber } from '../../shared/i18n/formatNumber'
 import { t } from '../../shared/i18n/t'
 
 export type Kind = CutValue['kind']
@@ -39,15 +40,15 @@ export function nextLength(mm: number, step: 1 | -1): number | undefined {
 }
 
 export function formatGuard(guard: number) {
-  return `#${guard}`
+  return `#${formatNumber(guard)}`
 }
 
 export function formatGuardLength(guard: number) {
-  return `${GUARD_MM[guard] ?? guard * 3} mm`
+  return t('unit.mm', { value: formatNumber(GUARD_MM[guard] ?? guard * 3) })
 }
 
 export function formatLength(mm: number) {
-  return `${Math.round(mm) / 10} cm`
+  return t('unit.cm', { value: formatNumber(mm / 10) })
 }
 
 /** One step more (1) or less (-1). Undefined at the end of the range, or when there are no steps. */
@@ -66,9 +67,9 @@ export function stepValue(value: CutValue, step: 1 | -1): CutValue | undefined {
 /** The large text and the small explanation for one setting. */
 export function describe(value: CutValue): { text: string; detail: string } {
   switch (value.kind) {
-    case 'guard': return { text: formatGuard(value.guard), detail: `${t('kind.guard')}, ${formatGuardLength(value.guard)}` }
+    case 'guard': return { text: formatGuard(value.guard), detail: t('kind.guard') + t('list.comma') + formatGuardLength(value.guard) }
     case 'length': return { text: formatLength(value.mm), detail: t('kind.length') }
-    case 'fade': return { text: value.from === value.to ? `#${value.from}` : `#${value.from}–${value.to}`, detail: t(`fade.${value.height}`) }
+    case 'fade': return { text: value.from === value.to ? formatGuard(value.from) : `${formatGuard(value.from)}–${formatNumber(value.to)}`, detail: t(`fade.${value.height}`) }
     case 'neckline': return { text: t(`neckline.${value.style}`), detail: '' }
     case 'shaved': return { text: t('kind.shaved'), detail: '' }
   }

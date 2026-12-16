@@ -1,4 +1,4 @@
-/** Texts with a number have one form per plural rule. Arabic will need six. */
+/** Texts with a number have one form per plural rule. Arabic needs six. */
 export type Text = string | ({ other: string } & Partial<Record<Intl.LDMLPluralRule, string>>)
 
 export const en = {
@@ -8,6 +8,9 @@ export const en = {
   done: 'Done',
   less: 'Less',
   more: 'More',
+  'list.comma': ', ',
+  'unit.mm': '{value} mm',
+  'unit.cm': '{value} cm',
   'app.version': 'Version',
   'update.ready': 'A new version is ready',
   'update.apply': 'Update',
@@ -21,7 +24,7 @@ export const en = {
   'clients.empty.add': 'Add first client',
 
   'clients.next': 'Probably next',
-  'clients.next.detail': 'Every {days} days. Last cut: {ago}.',
+  'clients.next.detail': { one: 'Every day. Last cut: {ago}.', other: 'Every {count} days. Last cut: {ago}.' },
 
   'editClient.title': 'Edit client',
   'editClient.open': 'Edit {name}',
@@ -90,9 +93,10 @@ export const en = {
   'neckline.square': 'Square',
 
   'settings.title': 'Settings',
+  'settings.language': 'Language',
 
   'backup.title': 'Your clients',
-  'backup.text': 'Everything is stored only on this phone. If you lose it or delete the app, a backup is the only way to get your clients back.',
+  'backup.text': 'Everything is stored only on this phone. If you lose it or delete the app, a backup is the only way to get your clients back. To use a backup, open this page and tap “Restore a backup”. Tapping the file itself does nothing.',
   'backup.save': 'Save a backup',
   'backup.never': 'Never saved',
   'backup.last': 'Last saved: {ago}',

@@ -1,13 +1,12 @@
 import { Navigate, useNavigate, useParams } from 'react-router'
-import { AREAS, type Cut } from '../../shared/db/db'
 import { formatDate } from '../../shared/i18n/formatDate'
 import { t } from '../../shared/i18n/t'
 import { BottomBar } from '../../shared/ui/BottomBar'
 import { Button } from '../../shared/ui/Button'
 import { Icon, type IconName } from '../../shared/ui/Icon'
 import { useGoBack } from '../../shared/ui/useGoBack'
+import { CutDetails } from './components/CutDetails'
 import { PhotoCards } from './components/PhotoCards'
-import { SettingTile } from './components/SettingTile'
 import { photosForUsual } from './cutRules'
 import { useClientCuts } from './useClientCuts'
 
@@ -43,7 +42,10 @@ export function UsualScreen() {
 
       <section className="pt-5">
         {usual ? (
-          <Settings usual={usual} />
+          <>
+            <h2 className="mb-3 text-2xl">{t('usual.title')}</h2>
+            <CutDetails cut={usual} />
+          </>
         ) : (
           <div className="grid gap-2 pt-6 text-center">
             <h2 className="text-2xl">{t('usual.none.title')}</h2>
@@ -58,33 +60,6 @@ export function UsualScreen() {
         </Button>
       </BottomBar>
     </main>
-  )
-}
-
-function Settings({ usual }: { usual: Cut }) {
-  const areas = AREAS.filter((area) => usual.settings[area])
-  return (
-    <>
-      <h2 className="mb-3 text-2xl">{t('usual.title')}</h2>
-      {areas.length === 0 && !usual.note && <p className="text-muted">{t('usual.noSettings')}</p>}
-      <ul className="grid grid-cols-2 gap-2">
-        {areas.map((area, index) => (
-          <SettingTile key={area} area={area} value={usual.settings[area]!} index={index} />
-        ))}
-        {usual.note && (
-          <li
-            className={`rise min-h-23 rounded-[1.25rem] bg-coral-soft px-3.5 py-2.5 ${areas.length % 2 === 0 ? 'col-span-2' : ''}`}
-            style={{ animationDelay: `${areas.length * 35}ms` }}
-          >
-            <p className="flex items-center justify-between text-sm font-semibold text-coral">
-              {t('usual.watchOut')}
-              <Icon name="note" className="size-5" />
-            </p>
-            <p dir="auto" className="mt-1 leading-snug wrap-anywhere">{usual.note}</p>
-          </li>
-        )}
-      </ul>
-    </>
   )
 }
 
