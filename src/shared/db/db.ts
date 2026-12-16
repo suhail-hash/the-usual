@@ -6,6 +6,36 @@ export interface Client {
   /** Missing when the client did not want a photo. */
   photoId?: string
   createdAt: number
+  /** Points at one cut, so a client can never have two usuals. */
+  usualCutId?: string
+}
+
+export const AREAS = ['top', 'sides', 'fade', 'neckline', 'beard'] as const
+export type Area = (typeof AREAS)[number]
+
+export const SIDES = ['front', 'left', 'back', 'right'] as const
+export type Side = (typeof SIDES)[number]
+
+/**
+ * How one area was cut. "kind" is the tag: after checking it, TypeScript knows
+ * which other fields exist. Nothing here depends on language or units.
+ */
+export type CutValue =
+  | { kind: 'guard'; guard: number }
+  | { kind: 'length'; mm: number }
+  | { kind: 'fade'; height: 'low' | 'mid' | 'high'; from: number; to: number }
+  | { kind: 'neckline'; style: 'taper' | 'round' | 'square' }
+  | { kind: 'shaved' }
+
+export type CutSettings = Partial<Record<Area, CutValue>>
+
+export interface Cut {
+  id: string
+  clientId: string
+  date: number
+  settings: CutSettings
+  note: string
+  photoIds: Partial<Record<Side, string>>
 }
 
 /** The images live apart from the clients, so lists never carry heavy data around. */
@@ -18,6 +48,7 @@ export interface Photo {
 class UsualDb extends Dexie {
   clients!: Table<Client, string>
   photos!: Table<Photo, string>
+  cuts!: Table<Cut, string>
 
   constructor() {
     super('the-usual')
@@ -26,6 +57,7 @@ class UsualDb extends Dexie {
       clients: 'id, createdAt',
       photos: 'id',
     })
+    this.version(2).stores({ cuts: 'id, clientId' })
   }
 }
 

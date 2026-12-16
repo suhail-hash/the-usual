@@ -5,11 +5,12 @@ interface Props {
   title: string
   open: boolean
   onClose: () => void
+  closeLabel?: string
   children: ReactNode
 }
 
 /** A panel from the bottom edge. The browser's own <dialog> handles focus and the Escape key. */
-export function Sheet({ title, open, onClose, children }: Props) {
+export function Sheet({ title, open, onClose, closeLabel = t('cancel'), children }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export function Sheet({ title, open, onClose, children }: Props) {
         <h2 className="text-2xl">{title}</h2>
         {children}
         <button type="button" onClick={onClose} className="min-h-12 font-semibold text-green-600">
-          {t('cancel')}
+          {closeLabel}
         </button>
       </div>
     </dialog>

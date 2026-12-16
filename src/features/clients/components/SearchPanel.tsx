@@ -1,14 +1,14 @@
 import { useState, type Ref } from 'react'
 import { useNavigate } from 'react-router'
-import type { Client } from '../../../shared/db/db'
 import { t } from '../../../shared/i18n/t'
 import { Button } from '../../../shared/ui/Button'
 import { Icon } from '../../../shared/ui/Icon'
 import { searchClients } from '../searchClients'
+import type { ClientSummary } from '../summarise'
 import { ClientGrid } from './ClientGrid'
 
 interface Props {
-  clients: Client[]
+  clients: ClientSummary[]
   inputRef: Ref<HTMLInputElement>
   onClose: () => void
 }

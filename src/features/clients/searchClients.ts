@@ -1,4 +1,4 @@
-import type { Client } from '../../shared/db/db'
+import type { ClientSummary } from './summarise'
 
 /** Makes "José" match "jose" and "أحمد" match "احمد". */
 function simplify(text: string) {
@@ -11,9 +11,9 @@ function simplify(text: string) {
 }
 
 /** Keeps clients whose name contains every word typed, in any order. */
-export function searchClients(clients: Client[], query: string): Client[] {
+export function searchClients(clients: ClientSummary[], query: string): ClientSummary[] {
   const words = simplify(query).split(/\s+/).filter(Boolean)
-  return clients.filter((client) => {
+  return clients.filter(({ client }) => {
     const name = simplify(client.name)
     return words.every((word) => name.includes(word))
   })

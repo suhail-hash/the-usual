@@ -1,14 +1,18 @@
-import type { Client } from '../../../shared/db/db'
+import { Link } from 'react-router'
 import { daysAgo } from '../../../shared/i18n/daysAgo'
 import { SavedPhoto } from '../../../shared/photos/SavedPhoto'
+import type { ClientSummary } from '../summarise'
 
 const photoShape = 'mb-2 aspect-[1/1.08] w-full rounded-[1.25rem]'
 
-export function ClientCard({ client }: { client: Client }) {
+export function ClientCard({ summary }: { summary: ClientSummary }) {
+  const { client, lastCutAt, usual } = summary
+  const photoId = client.photoId ?? usual?.photoIds.front
   return (
     <li className="min-w-0">
-      {client.photoId ? (
-        <SavedPhoto id={client.photoId} size="thumb" alt="" className={photoShape} />
+      <Link to={`/clients/${client.id}`} className="block rounded-[1.25rem] transition-transform active:scale-97">
+      {photoId ? (
+        <SavedPhoto id={photoId} size="thumb" alt="" className={photoShape} />
       ) : (
         <div
           aria-hidden="true"
@@ -20,7 +24,8 @@ export function ClientCard({ client }: { client: Client }) {
       <p dir="auto" className="truncate text-sm font-semibold">
         {client.name}
       </p>
-      <p className="text-sm text-muted">{daysAgo(client.createdAt)}</p>
+      <p className="text-sm text-muted">{daysAgo(lastCutAt ?? client.createdAt)}</p>
+      </Link>
     </li>
   )
 }

@@ -1,6 +1,6 @@
 # The Usual: plan for version 1
 
-Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 is being tested.
+Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestone 3 works on the computer.
 Design: private Figma file "The Usual".
 Look to build: `design/new-look/index.html`. It replaces the Figma version of home, the usual and photos, and sets the style for the other screens.
 
@@ -46,9 +46,9 @@ Version 1 fails if it is slower than asking the client, or if a barber loses cli
 ## What gets saved
 
 - **Client:** name, face photo, note, created date.
-- **Cut:** client, date, up to four photos (front, left, back, right), settings, note, and whether it is the usual.
+- **Cut:** client, date, up to four photos (front, left, back, right), settings, note, with the client pointing at the one cut that is their usual.
 - **Photo:** the image and a small thumbnail, in their own table so lists stay fast.
-- **Setting:** area (top, sides, fade, neckline, beard), tool, value. Values are stored language-free (a guard number, a length in millimetres, or a style name), so switching language or units never changes the data.
+- **Setting:** area (top, sides, fade, neckline, beard), tool, value. Values are stored language-free (a guard number, a length in millimetres, or a style name), so switching language never changes the data.
 - **Preferences:** language, and the date of the last backup.
 
 Photos are shrunk to about 1200 px before saving, roughly 200 KB each. Each client has one usual at a time.
@@ -112,7 +112,7 @@ Left out on purpose: Redux or another state library (Dexie's live queries alread
 - **Storage:** ask the phone for persistent storage. Remind the user to back up if the last backup is over two weeks old.
 - **Install:** on iPhone, show the install steps before the first client is added, because Safari and the installed app store data separately. On Android, show an Install button.
 - **Languages:** no text written directly in screens. Use start/end spacing, not left/right, so Arabic mirrors by itself. Photo sides (left, right) never swap. Bundle the fonts so they work offline: Bricolage Grotesque and Figtree, with Alexandria for Arabic.
-- **Units:** inches in English, centimetres in Arabic and German.
+- **Units:** centimetres for scissors in every language. Clipper guards show their number and millimetres.
 - **Glass effect:** only for small labels and buttons lying on a photo. Never on scrolling lists or behind long text: it costs performance and is hard to read in a bright shop.
 - **Motion:** only move or fade things, under 0.5 seconds. Turn it off when the phone is set to reduce motion. The splash never delays an app that is ready by more than a second.
 - **Deleting a client** removes their photos and cuts too, after one confirmation.
@@ -159,7 +159,7 @@ Learn: files, checking data before trusting it.
 English, Arabic and German, with the choice in settings.
 Learn: translation and right-to-left layout.
 - [ ] Arabic mirrors every screen.
-- [ ] Switching units leaves the saved cut unchanged.
+- [ ] Switching language leaves the saved cut unchanged.
 
 ### 6. Finish
 Install guide, empty screens, animations, sample clients for showing it, README.

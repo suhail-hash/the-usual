@@ -38,6 +38,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
   .sheet[open] {
     animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }

@@ -4,8 +4,10 @@ import { useNavigate } from 'react-router'
 import { t } from '../../shared/i18n/t'
 import { Button } from '../../shared/ui/Button'
 import { Icon } from '../../shared/ui/Icon'
+import { probablyNext } from '../cuts/cutRules'
 import { ClientGrid } from './components/ClientGrid'
 import { EmptyClients } from './components/EmptyClients'
+import { NextClientHero } from './components/NextClientHero'
 import { SearchPanel } from './components/SearchPanel'
 import { useClients } from './useClients'
 
@@ -14,6 +16,7 @@ export function ClientsScreen() {
   const [searching, setSearching] = useState(false)
   const searchInput = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
+  const next = clients && probablyNext(clients)
 
   function openSearch() {
     // iPhones only open the keyboard during the tap itself, so the field must exist right away.
@@ -32,7 +35,8 @@ export function ClientsScreen() {
           {clients?.length === 0 && <EmptyClients />}
           {clients && clients.length > 0 && (
             <>
-              <div className="mt-4 mb-3.5 flex items-baseline justify-between">
+              {next && <NextClientHero summary={next} />}
+              <div className="mt-5 mb-3.5 flex items-baseline justify-between">
                 <h2 className="text-xl">{t('clients.recent')}</h2>
                 <span className="text-sm text-muted">{t('clients.count', { count: clients.length })}</span>
               </div>

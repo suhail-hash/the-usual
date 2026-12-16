@@ -22,6 +22,25 @@ const shapes = {
   ),
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  back: <path d="m15 6-6 6 6 6" className="rtl:-scale-x-100 origin-center" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  edit: <path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4" />,
+  minus: <path d="M5 12h14" />,
+  plus: <path d="M5 12h14M12 5v14" />,
+  note: <path d="M5 4h14v10l-6 6H5V4Zm14 10h-6v6" />,
+  scissors: (
+    <>
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M20 4 8.2 15.8M14.5 14.5 20 20M8.2 8.2 12 12" />
+    </>
+  ),
+  clipper: <path d="M7 9h10l-1 11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1L7 9Zm0 0V5m3.3 4V5m3.4 4V5M17 9V5m-5 8v3" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof shapes
