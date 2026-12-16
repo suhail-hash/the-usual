@@ -9,7 +9,7 @@ import type { ClientSummary } from '../summarise'
 /** The client who is probably next, with the cut readable without a tap. */
 export function NextClientHero({ summary }: { summary: ClientSummary }) {
   const { client, usual, lastCutAt, intervalDays } = summary
-  const photoId = usual?.photoIds.front ?? client.photoId
+  const photoId = usual?.photoIds.front ?? summary.facePhotoId
   const areas = AREAS.filter((area) => usual?.settings[area]).slice(0, 3)
 
   return (

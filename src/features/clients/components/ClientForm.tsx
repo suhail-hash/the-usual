@@ -7,6 +7,7 @@ import { useBlobUrl } from '../../../shared/photos/useBlobUrl'
 import { Button } from '../../../shared/ui/Button'
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage'
 import { Icon } from '../../../shared/ui/Icon'
+import { NameField } from './NameField'
 
 interface Props {
   startName: string
@@ -18,7 +19,7 @@ interface Props {
   onSave: (name: string, photo?: PreparedPhoto) => void
 }
 
-/** Name and photo, used for both new and existing clients. */
+/** Name and picture of a client who already exists. */
 export function ClientForm({ startName, savedPhotoId, saveLabel, saving, problem, onSave }: Props) {
   const [name, setName] = useState(startName)
   const [nameMissing, setNameMissing] = useState(false)
@@ -75,32 +76,15 @@ export function ClientForm({ startName, savedPhotoId, saveLabel, saving, problem
         </span>
       </button>
 
-      <div>
-        <label htmlFor="client-name" className="mb-2 block font-semibold">
-          {t('newClient.name')}
-        </label>
-        <input
-          ref={nameInput}
-          id="client-name"
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value)
-            setNameMissing(false)
-          }}
-          aria-invalid={nameMissing}
-          aria-describedby={nameMissing ? 'name-missing' : undefined}
-          autoComplete="off"
-          autoCapitalize="words"
-          enterKeyHint="done"
-          dir="auto"
-          className="h-15 w-full rounded-2xl border-2 border-line bg-white px-4.5 text-lg focus:border-green-600 aria-invalid:border-coral"
-        />
-        {nameMissing && (
-          <p id="name-missing" className="mt-2 text-coral">
-            {t('newClient.name.missing')}
-          </p>
-        )}
-      </div>
+      <NameField
+        value={name}
+        missing={nameMissing}
+        inputRef={nameInput}
+        onChange={(value) => {
+          setName(value)
+          setNameMissing(false)
+        }}
+      />
 
       <ErrorMessage>{problem ? t('newClient.failed', { reason: problem }) : photoStatus === 'failed' ? t('photo.failed') : undefined}</ErrorMessage>
 

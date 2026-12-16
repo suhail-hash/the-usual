@@ -6,8 +6,7 @@ import type { ClientSummary } from '../summarise'
 const photoShape = 'mb-2 aspect-[1/1.08] w-full rounded-[1.25rem]'
 
 export function ClientCard({ summary }: { summary: ClientSummary }) {
-  const { client, lastCutAt, usual } = summary
-  const photoId = client.photoId ?? usual?.photoIds.front
+  const { client, lastCutAt, facePhotoId: photoId } = summary
   return (
     <li className="min-w-0">
       <Link to={`/clients/${client.id}`} className="block rounded-[1.25rem] transition-transform active:scale-97">

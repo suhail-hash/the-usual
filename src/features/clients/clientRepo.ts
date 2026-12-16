@@ -1,5 +1,6 @@
 import { db, type Client } from '../../shared/db/db'
 import { packPhoto } from '../../shared/photos/photoRepo'
+import { isEmptyDraft, packCut, storeCut, type CutDraft } from '../cuts/cutRepo'
 import type { PreparedPhoto } from '../../shared/photos/preparePhoto'
 
 /** The only file that knows how clients are stored. */
@@ -8,25 +9,16 @@ export function listClients(): Promise<Client[]> {
   return db.clients.orderBy('createdAt').reverse().toArray()
 }
 
-export async function addClient(name: string, photo?: PreparedPhoto): Promise<Client> {
-  const client: Client = {
-    id: crypto.randomUUID(),
-    name: name.trim(),
-    createdAt: Date.now(),
-  }
-  const stored = photo && (await packPhoto({ id: crypto.randomUUID(), ...photo }))
-  if (stored) client.photoId = stored.id
-  // A transaction saves both or neither, so a photo is never left without its client.
-  await db.transaction('rw', db.clients, db.photos, async () => {
-    if (stored) await db.photos.add(stored)
+/** Saves a client together with their first cut, if anything about it was filled in. */
+export async function addClient(name: string, firstCut?: CutDraft): Promise<Client> {
+  const client: Client = { id: crypto.randomUUID(), name: name.trim(), createdAt: Date.now() }
+  const packed = firstCut && !isEmptyDraft(firstCut) ? await packCut(client.id, firstCut) : undefined
+  // A transaction saves everything or nothing, so a cut is never left without its client.
+  await db.transaction('rw', db.clients, db.cuts, db.photos, async () => {
     await db.clients.add(client)
+    if (packed) await storeCut(packed)
   })
   return client
-}
-
-/** Null when the client does not exist (any more). */
-export async function getClient(id: string): Promise<Client | null> {
-  return (await db.clients.get(id)) ?? null
 }
 
 /** Changes the name and, when a new one is given, the photo. */

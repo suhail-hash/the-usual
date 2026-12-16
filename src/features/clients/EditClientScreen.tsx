@@ -10,23 +10,24 @@ import { useClientActions } from './useClientActions'
 
 export function EditClientScreen() {
   const { clientId = '' } = useParams()
-  const client = useClient(clientId)
+  const summary = useClient(clientId)
   const navigate = useNavigate()
   const goBack = useGoBack(`/clients/${clientId}`)
   const { update, remove, saving, problem } = useClientActions()
 
-  if (client === null) return <Navigate to="/" replace />
-  if (!client) return null
+  if (summary === null) return <Navigate to="/" replace />
+  if (!summary) return null
+  const { client, facePhotoId } = summary
 
   async function handleSave(name: string, photo?: PreparedPhoto) {
-    if (client && (await update(client, name, photo))) goBack()
+    if (await update(client, name, photo)) goBack()
   }
 
   return (
     <Screen title={t('editClient.title')} icon="close" onBack={goBack}>
       <ClientForm
         startName={client.name}
-        savedPhotoId={client.photoId}
+        savedPhotoId={facePhotoId}
         saveLabel={t('editClient.save')}
         saving={saving}
         problem={problem}

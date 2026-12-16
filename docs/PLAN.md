@@ -45,7 +45,7 @@ Version 1 fails if it is slower than asking the client, or if a barber loses cli
 
 ## What gets saved
 
-- **Client:** name, face photo, note, created date.
+- **Client:** name, created date, and a face photo only if it was changed by hand. Otherwise the front photo of their usual is used.
 - **Cut:** client, date, up to four photos (front, left, back, right), settings, note, with the client pointing at the one cut that is their usual.
 - **Photo:** the image and a small thumbnail, in their own table so lists stay fast.
 - **Setting:** area (top, sides, fade, neckline, beard), tool, value. Values are stored language-free (a guard number, a length in millimetres, or a style name), so switching language never changes the data.

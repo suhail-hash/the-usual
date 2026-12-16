@@ -6,6 +6,8 @@ export interface ClientSummary {
   lastCutAt?: number
   intervalDays?: number
   usual?: Cut
+  /** The picture to recognise them by. */
+  facePhotoId?: string
 }
 
 const lastSeen = ({ client, lastCutAt }: ClientSummary) => lastCutAt ?? client.createdAt
@@ -21,11 +23,13 @@ export function summarise(clients: Client[], cuts: Cut[]): ClientSummary[] {
   return clients
     .map((client) => {
       const own = newestFirst(byClient.get(client.id) ?? [])
+      const usual = own.find((cut) => cut.id === client.usualCutId)
       return {
         client,
         lastCutAt: own[0]?.date,
         intervalDays: visitInterval(own),
-        usual: own.find((cut) => cut.id === client.usualCutId),
+        usual,
+        facePhotoId: client.photoId ?? usual?.photoIds.front ?? own.find((cut) => cut.photoIds.front)?.photoIds.front,
       }
     })
     .sort((a, b) => lastSeen(b) - lastSeen(a))

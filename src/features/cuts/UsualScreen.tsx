@@ -2,6 +2,7 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 import { AREAS, type Cut } from '../../shared/db/db'
 import { formatDate } from '../../shared/i18n/formatDate'
 import { t } from '../../shared/i18n/t'
+import { BottomBar } from '../../shared/ui/BottomBar'
 import { Button } from '../../shared/ui/Button'
 import { Icon, type IconName } from '../../shared/ui/Icon'
 import { useGoBack } from '../../shared/ui/useGoBack'
@@ -51,13 +52,11 @@ export function UsualScreen() {
         )}
       </section>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 bg-linear-to-t from-bg from-55% to-transparent pt-10 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-        <div className="pointer-events-auto mx-auto max-w-md px-5">
-          <Button icon="check" onClick={() => navigate(`/clients/${clientId}/cuts/new`)}>
-            {usual ? t('usual.save') : t('usual.saveFirst')}
-          </Button>
-        </div>
-      </div>
+      <BottomBar>
+        <Button icon="check" onClick={() => navigate(`/clients/${clientId}/cuts/new`)}>
+          {usual ? t('usual.save') : t('usual.saveFirst')}
+        </Button>
+      </BottomBar>
     </main>
   )
 }

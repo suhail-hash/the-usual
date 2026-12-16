@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import type { Cut, Side } from '../../shared/db/db'
-import { saveProblem } from '../../shared/db/saveProblem'
-import { preparePhoto } from '../../shared/photos/preparePhoto'
+import { useSaving } from '../../shared/db/useSaving'
 import { deleteCut, saveCut, type ClientCuts, type CutDraft } from './cutRepo'
+import { useCutDraft } from './useCutDraft'
 
 /** Starts from the cut being edited, or fills a new one in from the usual. */
 function startDraft({ usual }: ClientCuts, cut?: Cut): CutDraft {
@@ -15,47 +14,13 @@ function startDraft({ usual }: ClientCuts, cut?: Cut): CutDraft {
 }
 
 export function useCutForm(data: ClientCuts, cut?: Cut) {
-  const [draft, setDraft] = useState(() => startDraft(data, cut))
-  const [preparing, setPreparing] = useState(0)
-  const [saving, setSaving] = useState(false)
-  const [problem, setProblem] = useState<{ kind: 'photo' } | { kind: 'save'; reason: string }>()
-
-  function change(changes: Partial<CutDraft>) {
-    setDraft((current) => ({ ...current, ...changes }))
+  const form = useCutDraft(() => startDraft(data, cut))
+  const { run, saving, problem } = useSaving()
+  return {
+    form,
+    saving,
+    problem,
+    save: () => run(() => saveCut(data.client.id, form.draft, cut?.id)),
+    remove: () => run(async () => cut && deleteCut(cut)),
   }
-
-  async function pickPhoto(side: Side, file: File) {
-    setProblem(undefined)
-    setPreparing((count) => count + 1)
-    try {
-      const photo = await preparePhoto(file)
-      setDraft((current) => ({ ...current, photos: { ...current.photos, [side]: { kind: 'new', photo } } }))
-    } catch (error) {
-      console.error('Could not open the photo', error)
-      setProblem({ kind: 'photo' })
-    } finally {
-      setPreparing((count) => count - 1)
-    }
-  }
-
-  /** Runs a change in the database and returns whether it worked. */
-  async function store(work: () => Promise<void>) {
-    setProblem(undefined)
-    setSaving(true)
-    try {
-      await work()
-      return true
-    } catch (error) {
-      console.error('Could not change the cut', error)
-      setProblem({ kind: 'save', reason: saveProblem(error) })
-      return false
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  const save = () => store(() => saveCut(data.client.id, draft, cut?.id))
-  const remove = () => store(async () => cut && deleteCut(cut))
-
-  return { draft, change, pickPhoto, save, remove, preparing: preparing > 0, saving, problem }
 }
