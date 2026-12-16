@@ -13,7 +13,7 @@ export function EditClientScreen() {
   const client = useClient(clientId)
   const navigate = useNavigate()
   const goBack = useGoBack(`/clients/${clientId}`)
-  const { update, remove, saving, failed } = useClientActions()
+  const { update, remove, saving, problem } = useClientActions()
 
   if (client === null) return <Navigate to="/" replace />
   if (!client) return null
@@ -29,7 +29,7 @@ export function EditClientScreen() {
         savedPhotoId={client.photoId}
         saveLabel={t('editClient.save')}
         saving={saving}
-        failed={failed}
+        problem={problem}
         onSave={handleSave}
       />
       <div className="mt-3">

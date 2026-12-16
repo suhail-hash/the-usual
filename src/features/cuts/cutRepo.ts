@@ -1,4 +1,5 @@
-import { db, SIDES, type Client, type Cut, type CutSettings, type Side } from '../../shared/db/db'
+import { db, SIDES, type Client, type Cut, type CutSettings, type Side, type StoredPhoto } from '../../shared/db/db'
+import { packPhoto } from '../../shared/photos/photoRepo'
 import type { PreparedPhoto } from '../../shared/photos/preparePhoto'
 import { newestFirst } from './cutRules'
 
@@ -36,14 +37,20 @@ export async function getClientCuts(clientId: string): Promise<ClientCuts | null
 
 /** Adds a cut, or replaces the one with this id. */
 export async function saveCut(clientId: string, draft: CutDraft, id: string = crypto.randomUUID()) {
+  const photoIds: Cut['photoIds'] = {}
+  const added: StoredPhoto[] = []
+  for (const side of SIDES) {
+    const photo = draft.photos[side]
+    if (photo?.kind === 'saved') photoIds[side] = photo.photoId
+    if (photo?.kind === 'new') {
+      const stored = await packPhoto({ id: crypto.randomUUID(), ...photo.photo })
+      photoIds[side] = stored.id
+      added.push(stored)
+    }
+  }
   await db.transaction('rw', db.clients, db.cuts, db.photos, async () => {
     const before = await db.cuts.get(id)
-    const photoIds: Cut['photoIds'] = {}
-    for (const side of SIDES) {
-      const photo = draft.photos[side]
-      if (photo?.kind === 'saved') photoIds[side] = photo.photoId
-      if (photo?.kind === 'new') photoIds[side] = await db.photos.add({ id: crypto.randomUUID(), ...photo.photo })
-    }
+    await db.photos.bulkAdd(added)
     const kept = new Set(Object.values(photoIds))
     await db.photos.bulkDelete(Object.values(before?.photoIds ?? {}).filter((photoId) => !kept.has(photoId)))
 

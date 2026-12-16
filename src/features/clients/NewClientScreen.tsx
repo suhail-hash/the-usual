@@ -10,7 +10,7 @@ export function NewClientScreen() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const goBack = useGoBack('/')
-  const { add, saving, failed } = useClientActions()
+  const { add, saving, problem } = useClientActions()
 
   async function handleSave(name: string, photo?: PreparedPhoto) {
     const saved = await add(name, photo)
@@ -23,7 +23,7 @@ export function NewClientScreen() {
         startName={params.get('name') ?? ''}
         saveLabel={t('newClient.save')}
         saving={saving}
-        failed={failed}
+        problem={problem}
         onSave={handleSave}
       />
     </Screen>

@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { db, type Cut } from '../../shared/db/db'
+import { getPhoto } from '../../shared/photos/photoRepo'
 import { createBackup, readBackup, restoreBackup } from './backupRepo'
 import { needsBackup } from './backupRules'
 
@@ -27,8 +28,10 @@ test('everything comes back on an empty phone', async () => {
   expect(await restoreBackup(await readBackup(file))).toEqual({ clients: 1, cuts: 1 })
   expect((await db.clients.get('marcus'))?.usualCutId).toBe('cut')
   expect(await db.cuts.get('cut')).toEqual(cut)
-  expect(await (await db.photos.get('back'))!.full.text()).toBe('big back')
-  expect(await (await db.photos.get('face'))!.thumb.text()).toBe('face')
+  // Photos from before 0.5.1 are Blobs. Everything saved now is plain bytes.
+  expect((await db.photos.get('back'))?.full).not.toBeInstanceOf(Blob)
+  expect(await (await getPhoto('back'))!.full.text()).toBe('big back')
+  expect(await (await getPhoto('face'))!.thumb.text()).toBe('face')
 })
 test('restoring never changes what is already here', async () => {
   const file = await createBackup()

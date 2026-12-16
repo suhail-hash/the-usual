@@ -1,22 +1,25 @@
 import { useState } from 'react'
+import { saveProblem } from '../../shared/db/saveProblem'
 
 /** Runs a save and tells the screen whether it is busy or has failed. */
 export function useSaving() {
-  const [status, setStatus] = useState<'idle' | 'saving' | 'failed'>('idle')
+  const [saving, setSaving] = useState(false)
+  const [problem, setProblem] = useState<string>()
 
   /** Returns the result, or undefined when it failed. */
   async function run<T>(work: () => Promise<T>): Promise<{ result: T } | undefined> {
-    setStatus('saving')
+    setSaving(true)
+    setProblem(undefined)
     try {
-      const result = await work()
-      setStatus('idle')
-      return { result }
+      return { result: await work() }
     } catch (error) {
       console.error('Could not save', error)
-      setStatus('failed')
+      setProblem(saveProblem(error))
       return undefined
+    } finally {
+      setSaving(false)
     }
   }
 
-  return { run, saving: status === 'saving', failed: status === 'failed' }
+  return { run, saving, problem }
 }

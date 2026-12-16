@@ -24,6 +24,12 @@ export function BackupSection() {
     else restoreResult = cuts > 0 ? t('restore.doneCuts', { count: cuts }) : t('restore.nothing')
   }
 
+  let restoreProblem: string | undefined
+  if (restore.state.step === 'failed') {
+    const { state } = restore
+    restoreProblem = state.problem === 'failed' ? t('restore.failed', { reason: state.reason }) : t(`restore.${state.problem}`)
+  }
+
   return (
     <section className="grid gap-3">
       <h2 className="text-xl">{t('backup.title')}</h2>
@@ -64,7 +70,7 @@ export function BackupSection() {
         {restoreResult ?? (backup.state.step === 'saved' ? t('backup.saved') : null)}
       </div>
       <ErrorMessage>{backup.state.step === 'failed' ? t('backup.failed') : undefined}</ErrorMessage>
-      <ErrorMessage>{restore.state.step === 'failed' ? t(`restore.${restore.state.problem}`) : undefined}</ErrorMessage>
+      <ErrorMessage>{restoreProblem}</ErrorMessage>
       <p className="text-sm text-muted">{t('backup.text')}</p>
 
       <Sheet title={t('backup.ready')} open={!!file} onClose={() => file && backup.cancel()}>

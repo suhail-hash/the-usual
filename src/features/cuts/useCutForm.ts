@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Cut, Side } from '../../shared/db/db'
+import { saveProblem } from '../../shared/db/saveProblem'
 import { preparePhoto } from '../../shared/photos/preparePhoto'
 import { deleteCut, saveCut, type ClientCuts, type CutDraft } from './cutRepo'
 
@@ -17,7 +18,7 @@ export function useCutForm(data: ClientCuts, cut?: Cut) {
   const [draft, setDraft] = useState(() => startDraft(data, cut))
   const [preparing, setPreparing] = useState(0)
   const [saving, setSaving] = useState(false)
-  const [problem, setProblem] = useState<'photo' | 'save'>()
+  const [problem, setProblem] = useState<{ kind: 'photo' } | { kind: 'save'; reason: string }>()
 
   function change(changes: Partial<CutDraft>) {
     setDraft((current) => ({ ...current, ...changes }))
@@ -31,7 +32,7 @@ export function useCutForm(data: ClientCuts, cut?: Cut) {
       setDraft((current) => ({ ...current, photos: { ...current.photos, [side]: { kind: 'new', photo } } }))
     } catch (error) {
       console.error('Could not open the photo', error)
-      setProblem('photo')
+      setProblem({ kind: 'photo' })
     } finally {
       setPreparing((count) => count - 1)
     }
@@ -46,7 +47,7 @@ export function useCutForm(data: ClientCuts, cut?: Cut) {
       return true
     } catch (error) {
       console.error('Could not change the cut', error)
-      setProblem('save')
+      setProblem({ kind: 'save', reason: saveProblem(error) })
       return false
     } finally {
       setSaving(false)

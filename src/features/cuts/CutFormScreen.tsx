@@ -113,7 +113,7 @@ function CutForm({ data, cut }: { data: ClientCuts; cut?: Cut }) {
           </label>
         )}
 
-        <ErrorMessage>{problem === 'photo' ? t('photo.failed') : problem === 'save' ? t('cut.failed') : undefined}</ErrorMessage>
+        <ErrorMessage>{problem && (problem.kind === 'photo' ? t('photo.failed') : t('cut.failed', { reason: problem.reason }))}</ErrorMessage>
 
         <Button icon="check" onClick={handleSave} disabled={preparing || saving}>
           {preparing ? t('photo.preparing') : saving ? t('cut.saving') : t('cut.save')}

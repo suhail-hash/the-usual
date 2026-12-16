@@ -13,12 +13,13 @@ interface Props {
   savedPhotoId?: string
   saveLabel: string
   saving: boolean
-  failed: boolean
+  /** Why saving failed, ready to show. */
+  problem?: string
   onSave: (name: string, photo?: PreparedPhoto) => void
 }
 
 /** Name and photo, used for both new and existing clients. */
-export function ClientForm({ startName, savedPhotoId, saveLabel, saving, failed, onSave }: Props) {
+export function ClientForm({ startName, savedPhotoId, saveLabel, saving, problem, onSave }: Props) {
   const [name, setName] = useState(startName)
   const [nameMissing, setNameMissing] = useState(false)
   const [photo, setPhoto] = useState<PreparedPhoto>()
@@ -101,7 +102,7 @@ export function ClientForm({ startName, savedPhotoId, saveLabel, saving, failed,
         )}
       </div>
 
-      <ErrorMessage>{failed ? t('newClient.failed') : photoStatus === 'failed' ? t('photo.failed') : undefined}</ErrorMessage>
+      <ErrorMessage>{problem ? t('newClient.failed', { reason: problem }) : photoStatus === 'failed' ? t('photo.failed') : undefined}</ErrorMessage>
 
       <Button type="submit" icon="check" disabled={saving || preparing}>
         {saving ? t('newClient.saving') : saveLabel}

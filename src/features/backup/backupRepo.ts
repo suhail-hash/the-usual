@@ -1,4 +1,5 @@
-import { db, type Photo } from '../../shared/db/db'
+import { db } from '../../shared/db/db'
+import { packPhoto, unpackPhoto } from '../../shared/photos/photoRepo'
 import { writeBackup, type BackupData } from './backupFile'
 import { whatIsMissing } from './backupRules'
 
@@ -7,7 +8,7 @@ export async function createBackup(): Promise<Blob> {
   const [clients, cuts, photos] = await db.transaction('r', db.clients, db.cuts, db.photos, () =>
     Promise.all([db.clients.toArray(), db.cuts.toArray(), db.photos.toArray()]),
   )
-  return writeBackup({ savedAt: Date.now(), clients, cuts, photos })
+  return writeBackup({ savedAt: Date.now(), clients, cuts, photos: photos.map(unpackPhoto) })
 }
 
 export { readBackup } from './backupFile'
@@ -22,7 +23,7 @@ export async function restoreBackup(backup: BackupData) {
   try {
     // Photos go first and in small groups, because all at once could fill the phone's memory.
     for (let i = 0; i < missing.photos.length; i += 20) {
-      await db.photos.bulkPut(await Promise.all(missing.photos.slice(i, i + 20).map(copyOutOfFile)))
+      await db.photos.bulkPut(await Promise.all(missing.photos.slice(i, i + 20).map(packPhoto)))
     }
     await db.transaction('rw', db.clients, db.cuts, async () => {
       await db.clients.bulkAdd(missing.clients)
@@ -33,10 +34,4 @@ export async function restoreBackup(backup: BackupData) {
     throw error
   }
   return { clients: missing.clients.length, cuts: missing.cuts.length }
-}
-
-/** The images still point into the chosen file. Copies keep working after that file is gone. */
-async function copyOutOfFile({ id, full, thumb }: Photo): Promise<Photo> {
-  const copy = async (image: Blob) => new Blob([await image.arrayBuffer()], { type: image.type })
-  return { id, full: await copy(full), thumb: await copy(thumb) }
 }

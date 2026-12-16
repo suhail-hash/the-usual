@@ -5,10 +5,10 @@ import { useSaving } from './useSaving'
 
 /** Adding, changing and deleting clients. Each gives undefined when it failed. */
 export function useClientActions() {
-  const { run, saving, failed } = useSaving()
+  const { run, saving, problem } = useSaving()
   return {
     saving,
-    failed,
+    problem,
     add: (name: string, photo?: PreparedPhoto) =>
       run(async () => {
         const client = await addClient(name, photo)

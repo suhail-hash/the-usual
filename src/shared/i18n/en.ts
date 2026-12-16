@@ -52,7 +52,7 @@ export const en = {
   'cut.isUsual': 'This is {name}’s usual',
   'cut.save': 'Save cut',
   'cut.saving': 'Saving…',
-  'cut.failed': 'This cut wasn’t saved. Your phone may be out of space. Free some up and try again.',
+  'cut.failed': 'This didn’t work. {reason}',
   'cut.delete': 'Delete cut',
   'cut.delete.title': 'Delete this cut?',
   'cut.delete.text': 'This removes the cut and its photos. It can’t be undone.',
@@ -110,10 +110,13 @@ export const en = {
   'restore.done': { one: '{count} client added.', other: '{count} clients added.' },
   'restore.doneCuts': 'No new clients. Cuts added: {count}.',
   'restore.nothing': 'Everything in this backup was already here.',
-  'restore.failed': 'Nothing was restored. Your phone may be out of space. Free some up and try again.',
+  'restore.failed': 'Nothing was restored. {reason}',
   'restore.notABackup': 'That file isn’t a backup from this app. Its name ends in .theusual.',
   'restore.damaged': 'This backup is damaged or incomplete, so nothing was restored. Try another copy.',
   'restore.tooNew': 'This backup comes from a newer version. Update the app first, then try again.',
+
+  'save.full': 'Your phone says there is no space left for this app. Free some up and try again.',
+  'save.failed': 'Close the app, open it again and try once more. The phone said: {detail}',
 
   'search.label': 'Search a name',
   'search.none': 'Nobody called “{name}” yet',
@@ -124,7 +127,7 @@ export const en = {
   'newClient.name.missing': 'Type a name first',
   'newClient.save': 'Save client',
   'newClient.saving': 'Saving…',
-  'newClient.failed': 'This client wasn’t saved. Your phone may be out of space. Free some up and try again.',
+  'newClient.failed': 'This didn’t work. {reason}',
 
   'photo.add': 'Add a photo',
   'photo.change': 'Change photo',

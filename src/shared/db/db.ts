@@ -45,9 +45,19 @@ export interface Photo {
   thumb: Blob
 }
 
+/**
+ * A photo as it lies in the database: plain bytes, because iPhones can fail to store Blobs.
+ * Photos saved before version 0.5.1 are still Blobs.
+ */
+export interface StoredPhoto {
+  id: string
+  full: ArrayBuffer | Blob
+  thumb: ArrayBuffer | Blob
+}
+
 class UsualDb extends Dexie {
   clients!: Table<Client, string>
-  photos!: Table<Photo, string>
+  photos!: Table<StoredPhoto, string>
   cuts!: Table<Cut, string>
 
   constructor() {

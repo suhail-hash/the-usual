@@ -2,11 +2,13 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import app from './package.json' with { type: 'json' }
 
 export default defineConfig({
   // GitHub Pages serves the app from https://<user>.github.io/the-usual/
   base: '/the-usual/',
-  define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version) },
+  // Imported, so the dev server restarts itself when the version changes.
+  define: { __APP_VERSION__: JSON.stringify(app.version) },
   plugins: [
     react(),
     tailwindcss(),
