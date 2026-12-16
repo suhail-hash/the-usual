@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Usual</title>
+    <meta name="description" content="Remember every regular’s haircut." />
+    <meta name="theme-color" content="#F4F8F5" />
+    <meta name="apple-mobile-web-app-title" content="The Usual" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The splash lives here, not in React, so it shows before any JavaScript has loaded. -->
+    <style>
+      #splash { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #12774c; transition: opacity 0.22s ease-out; }
+      #splash.leaving { opacity: 0; pointer-events: none; }
+      #splash svg { width: 148px; height: 128px; overflow: visible; }
+      @media (prefers-reduced-motion: no-preference) {
+        #splash .again { animation: again 0.45s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+        #splash .marks { animation: centre 0.45s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+        @keyframes again { from { transform: translateX(-72px); opacity: 0; } }
+        @keyframes centre { from { transform: translateX(36px); } }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true">
+      <svg viewBox="0 0 148 128"><g class="marks">
+        <path class="again" fill="#8FE3B4" d="M92 0h40l-24 128H76z" />
+        <path fill="#fff" d="M20 0h40L36 128H4z" />
+      </g></svg>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

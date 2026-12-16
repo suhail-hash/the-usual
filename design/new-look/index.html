@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Usual: new look</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--g9:#0B3325;--g8:#114633;--g6:#12774C;--g4:#4FB283;--g2:#BFE0CD;--g1:#E1F1E8;--mint:#8FE3B4;--bg:#F4F8F5;--ink:#12201A;--muted:#55655C;--line:#D9E3DC;--coral:#B83A22;--coral2:#FCEAE5}
+*{box-sizing:border-box;margin:0}button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;text-align:start}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:#E6EEE9;padding:40px 24px}
+h1,h2,h3,.d{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em;line-height:1.1}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--g4);outline-offset:2px}
+.wall{display:flex;flex-wrap:wrap;gap:48px;justify-content:center}
+.wall>section>p{max-width:370px;color:var(--muted);margin:6px 0 18px;min-height:44px;line-height:1.4}.wall h2{font-size:20px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 24px 60px #0b332533}
+.scroll{position:absolute;inset:0;overflow:auto;scrollbar-width:none;padding:48px 20px 130px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top h1{font-size:32px}
+.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.glass{background:#0b33254d;border:1px solid #ffffff42;color:#fff;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.hero{display:block;width:100%;height:332px;border-radius:30px;overflow:hidden;position:relative;color:#fff;background:var(--g9) url(img/front.jpg) 50% 0/100% auto no-repeat}
+.hero:before,.photo:after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(#0b332500,#0b332599 34%,#0b3325eb 66%,var(--g9))}
+.tag{position:absolute;top:14px;left:14px;padding:7px 13px;border-radius:99px;font-weight:600;font-size:14px}
+.hb{position:absolute;inset:auto 16px 16px}.hb h2{font-size:32px}.hb p{color:var(--g2);font-size:15px;margin:4px 0 14px}
+.chips{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:8px}.chips span{border-radius:16px;padding:9px 12px;font-size:13px;color:var(--g2)}.chips b{display:block;color:#fff;font:700 19px "Bricolage Grotesque"}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 14px}.row h3{font-size:20px}.row span{color:var(--muted);font-size:14px}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}.faces img{width:100%;aspect-ratio:1/1.08;object-fit:cover;border-radius:20px;display:block;margin-bottom:8px}.faces b{display:block;font-size:14px;font-weight:600}.faces small{color:var(--muted);font-size:13px}
+.thumb{position:absolute;inset:auto 0 0;padding:44px 20px 26px;display:flex;gap:10px;background:linear-gradient(#f4f8f500,var(--bg) 52%);pointer-events:none}.thumb>*{pointer-events:auto}
+.find{flex:1;height:60px;border-radius:30px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 22px;color:var(--muted);box-shadow:0 8px 24px #0b33252b}.find svg{color:var(--g6)}
+.add{width:60px;height:60px;border-radius:50%;background:var(--g6);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0b332540}
+.cta{flex:1;height:60px;border-radius:30px;background:var(--g6);color:#fff;font-weight:600;font-size:17px;display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 8px 24px #0b332540}
+button{transition:transform .12s}button:active{transform:scale(.97)}
+.photo{position:absolute;inset:0 0 auto;height:420px;overflow:hidden;background:var(--g9)}.photo img{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .2s}.photo img.on{opacity:1}.photo:after{inset:50% 0 0}
+.bar{position:absolute;inset:48px 16px auto;display:flex;justify-content:space-between;z-index:2}.rb.glass{background:#0b332566}
+.who{position:absolute;top:252px;inset-inline:20px;color:#fff;z-index:2}.who h1{font-size:34px}.who p{font-size:15px;color:var(--g2);margin:4px 0 12px}
+.ang{display:flex;padding:4px;border-radius:99px}.ang button{flex:1;height:38px;border-radius:99px;text-align:center;font-weight:600;font-size:14px}.ang .on{background:#fff;color:var(--g9)}
+.sheet{position:absolute;inset:384px 0 0;background:var(--bg);border-radius:30px 30px 0 0;padding:20px;z-index:3}.sheet h2{font-size:24px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:#fff;border-radius:20px;padding:11px 14px;height:92px}.tile div{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.tile div svg{width:19px;height:19px;margin-inline-start:auto;color:var(--g6)}.tile i{width:10px;height:10px;border-radius:50%;background:var(--c)}.tile .d{font-size:26px;font-weight:700;margin-top:2px}.tile small{font-size:13px;color:var(--muted)}
+.tile.warn{background:var(--coral2)}.tile.warn div,.tile.warn div svg{color:var(--coral)}.tile.warn p{font-size:14px;line-height:1.3;margin-top:5px}
+@media(prefers-reduced-motion:no-preference){.tile{animation:up .34s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*35ms)}@keyframes up{from{opacity:0;transform:translateY(14px)}}.pick{animation:sl .28s cubic-bezier(.2,.8,.2,1)}@keyframes sl{from{transform:translateY(100%)}}}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.shot{height:216px;border-radius:22px;border:2px dashed var(--g4);background:#fff 50% 0/124% auto no-repeat;color:var(--g6);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;font-weight:600}.shot.has{border:0;background-size:cover;background-position:50% 0;justify-content:flex-end;padding-bottom:12px}.shot.has svg{display:none}.shot.has span{background:var(--mint);color:var(--g9);border-radius:99px;padding:6px 14px;font-size:14px}
+.dim{position:absolute;inset:0;background:#0b33258c;display:flex;align-items:flex-end;z-index:5}.dim[hidden]{display:none}.pick{width:100%;background:var(--bg);border-radius:30px 30px 0 0;padding:24px 20px 30px;display:grid;gap:12px}.pick h2{font-size:24px}
+.opt{display:flex;gap:14px;align-items:center;background:#fff;border-radius:24px;padding:16px;cursor:pointer}.opt>span:first-child{width:52px;height:52px;border-radius:17px;background:var(--g1);color:var(--g6);display:grid;place-items:center}.opt b,.opt small{display:block}.opt b{font-weight:600}.opt small{font-size:14px;color:var(--muted);margin-top:2px}.opt.p{background:var(--g6);color:#fff}.opt.p small{color:var(--g2)}.opt.p>span:first-child{background:var(--mint);color:var(--g9)}.opt input{position:absolute;opacity:0;width:1px;height:1px}.opt:focus-within{outline:3px solid var(--g4);outline-offset:2px}
+.no{text-align:center;color:var(--g6);font-weight:600;padding:12px}
+@media(max-width:480px){body{padding:20px 0}.wall>section>h2,.wall>section>p{padding:0 20px;max-width:none}.phone{width:100vw;border-radius:0}}
+</style></head><body>
+<svg hidden style="display:none"><defs>
+<g id="set"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></g><g id="sea"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g><g id="cam"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.500"/></g><g id="bk"><path d="m15 6-6 6 6 6"/></g><g id="clk"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g><g id="sci"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.200 15.800M14.500 14.500 20 20M8.200 8.200 12 12"/></g><g id="cli"><path d="M7 9h10l-1 11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1ZM7 9V5M10.300 9V5M13.700 9V5M17 9V5M12 13v3"/></g><g id="note"><path d="M5 4h14v10l-6 6H5ZM19 14h-6v6"/></g><g id="img"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m21 15-5-5L6 20"/></g></defs></svg>
+<main class="wall">
+<section><h2>1. Home</h2><p>Big photo, with the cut readable before you tap. Search and camera sit by your thumb.</p>
+<div class="phone"><div class="scroll"><div class="top"><h1>Who’s in the chair?</h1><button class="rb" aria-label="Settings"><svg><use href="#set"/></svg></button></div>
+<button class="hero" onclick="usual.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})"><span class="tag glass">Probably next</span><span class="hb"><h2>Marcus Reed</h2><p>Every 3 weeks. Last cut 21 days ago.</p><span class="chips"><span class="glass">Top<b>1.5 in</b></span><span class="glass">Sides<b>#2</b></span><span class="glass">Fade<b>#0–1</b></span></span></span></button>
+<div class="row"><h3>Recent faces</h3><span>128 clients</span></div><div class="faces" id="faces"></div></div>
+<div class="thumb"><button class="find"><svg><use href="#sea"/></svg>Search a name</button><button class="add" aria-label="Add new client"><svg><use href="#cam"/></svg></button></div></div></section>
+<section id="usual"><h2>2. The usual</h2><p>The whole cut on one screen, no scrolling. Tap an angle to switch the photo.</p>
+<div class="phone"><div class="photo" id="ph"></div><div class="bar"><button class="rb glass" aria-label="Back"><svg><use href="#bk"/></svg></button><button class="rb glass" aria-label="Past cuts"><svg><use href="#clk"/></svg></button></div>
+<div class="who"><h1>Marcus Reed</h1><p>14 visits. Last cut 25 Nov, 21 days ago.</p><div class="ang glass" id="ang"></div></div>
+<div class="sheet"><h2>The usual</h2><div class="tiles" id="tiles"></div></div>
+<div class="thumb" style="z-index:4"><button class="cta"><svg><use href="#sci"/></svg>Start the usual</button></div></div></section>
+<section><h2>3. Photos, old or new</h2><p>Tap a side, then use the camera or pick an old photo. Try it, the buttons work.</p>
+<div class="phone"><div class="scroll"><div class="top" style="justify-content:flex-start;gap:14px"><button class="rb" aria-label="Back"><svg><use href="#bk"/></svg></button><h1 style="font-size:24px">New photos</h1></div><p style="color:var(--muted)">One is enough. Four is best.</p><div class="shots" id="shots"></div></div>
+<div class="thumb"><button class="cta">Use these photos</button></div>
+<div class="dim" id="dim"><div class="pick" role="dialog" aria-labelledby="pt"><h2 id="pt">Photo of the back</h2>
+<label class="opt p"><span><svg><use href="#cam"/></svg></span><span><b>Take a photo</b><small>Opens your camera</small></span><input type="file" accept="image/*" capture="environment"></label>
+<label class="opt"><span><svg><use href="#img"/></svg></span><span><b>Choose from your phone</b><small>Old photos work too</small></span><input type="file" accept="image/*"></label>
+<button class="no" onclick="dim.hidden=true">Cancel</button></div></div></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),A=['Front','Left','Back','Right'];
+$('faces').innerHTML=[['omar','Omar Haddad','Yesterday'],['jonas','Jonas Weber','2 days ago'],['dev','Dev Patel','4 days ago'],['luis','Luis Ortega','1 week ago'],['kenji','Kenji Mori','1 week ago'],['tom','Tom Walsh','2 weeks ago'],['samir','Samir Aziz','2 weeks ago'],['andre','Andre Cole','3 weeks ago'],['eli','Eli Novak','3 weeks ago']].map(f=>`<button><img src="img/${f[0]}.jpg" alt=""><b>${f[1]}</b><small>${f[2]}</small></button>`).join('');
+$('ph').innerHTML=A.map((a,i)=>`<img class="${i?'':'on'}" src="img/${a.toLowerCase()}.jpg" alt="${a} of Marcus's cut">`).join('');
+$('ang').innerHTML=A.map((a,i)=>`<button class="${i?'':'on'}">${a}</button>`).join('');
+[...$('ang').children].forEach((b,i)=>b.onclick=()=>{[...$('ang').children].forEach((x,j)=>x.classList.toggle('on',i==j));[...$('ph').children].forEach((x,j)=>x.classList.toggle('on',i==j))});
+$('tiles').innerHTML=[['Top','1.5 in','Scissors','--g9','sci'],['Sides','#2','Clipper','--g6','cli'],['Fade','#0–1','Mid, from skin','--g4','cli'],['Neckline','Taper','No hard line','--mint','cli'],['Beard','#3','Sharp cheeks','--g2','cli']].map((t,i)=>`<div class="tile" style="--i:${i};--c:var(${t[3]})"><div><i></i>${t[0]}<svg><use href="#${t[4]}"/></svg></div><p class="d">${t[1]}</p><small>${t[2]}</small></div>`).join('')+`<div class="tile warn" style="--i:5"><div>Watch out<svg><use href="#note"/></svg></div><p>Cowlick at the crown. Leave it long.</p></div>`;
+let side=2;$('shots').innerHTML=A.map((a,i)=>`<button class="shot ${i<2?'has':''}" ${i<2?`style="background-image:url(img/${a.toLowerCase()}.jpg);background-size:130% auto"`:''}><svg><use href="#cam"/></svg><span>${a}</span></button>`).join('');
+[...$('shots').children].forEach((b,i)=>b.onclick=()=>{side=i;$('pt').textContent='Photo of the '+['front','left side','back','right side'][i];$('dim').hidden=false});
+document.querySelectorAll('input[type=file]').forEach(n=>n.onchange=()=>{if(!n.files[0])return;const b=$('shots').children[side];b.style.backgroundImage=`url(${URL.createObjectURL(n.files[0])})`;b.style.backgroundSize="cover";b.classList.add("has");$('dim').hidden=true;n.value=''});
+</script></body></html>

@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+/* Colours and fonts from the design. Each one becomes a class, e.g. bg-green-600. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-green-900: #0b3325;
+  --color-green-800: #114633;
+  --color-green-600: #12774c;
+  --color-green-400: #4fb283;
+  --color-green-200: #bfe0cd;
+  --color-green-100: #e1f1e8;
+  --color-mint: #8fe3b4;
+  --color-bg: #f4f8f5;
+  --color-ink: #12201a;
+  --color-muted: #55655c;
+  --color-line: #d9e3dc;
+  --color-coral: #b83a22;
+  --color-coral-soft: #fceae5;
+
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 {
+    @apply font-display font-bold tracking-tight text-balance;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-green-400;
+  }
+}
