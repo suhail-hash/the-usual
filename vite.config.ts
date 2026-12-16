@@ -5,8 +5,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 import app from './package.json' with { type: 'json' }
 
 export default defineConfig({
-  // GitHub Pages serves the app from https://<user>.github.io/the-usual/
-  base: '/the-usual/',
+  // GitHub Pages serves the app from a folder, Cloudflare Pages from its own address.
+  // Cloudflare sets CF_PAGES while it builds.
+  base: process.env.CF_PAGES ? '/' : '/the-usual/',
   // Imported, so the dev server restarts itself when the version changes.
   define: { __APP_VERSION__: JSON.stringify(app.version) },
   plugins: [

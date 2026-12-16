@@ -1,6 +1,6 @@
 # The Usual: plan for version 1
 
-Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestones 3 and 4 are online and work on the phone. Milestone 5 is online. Milestone 6 is being tested on the phone.
+Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestones 3 and 4 are online and work on the phone. Milestone 5 is online. Milestone 6 is online and stays smooth with 100 clients on the iPhone. Milestone 7 is in progress: the app builds for both addresses.
 Design: private Figma file "The Usual".
 Look to build: `design/new-look/index.html`. It replaces the Figma version of home, the usual and photos, and sets the style for the other screens.
 
@@ -166,7 +166,7 @@ Learn: translation and right-to-left layout.
 ### 6. Finish
 Install guide, empty screens, animations, sample clients for showing it, README.
 Learn: final checks before a release.
-- [ ] Scrolling stays smooth with 100 clients.
+- [x] Scrolling stays smooth with 100 clients.
 - [ ] A fresh install makes sense without an explanation.
 
 ### 7. Move to Cloudflare Pages
