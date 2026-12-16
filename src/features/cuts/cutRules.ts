@@ -51,3 +51,12 @@ export function photosForUsual(usual: Cut, cuts: Cut[]): Partial<Record<Side, Si
   }
   return photos
 }
+
+/**
+ * Places photos on sides: the tapped side first, then the empty ones in order.
+ * "next" is the side still waiting for a photo, if there is one.
+ */
+export function spreadOverSides<T>(photos: T[], tapped: Side, filled: Side[]): { placed: [Side, T][]; next?: Side } {
+  const free = [tapped, ...SIDES.filter((side) => side !== tapped && !filled.includes(side))]
+  return { placed: photos.slice(0, free.length).map((photo, i) => [free[i]!, photo]), next: free[photos.length] }
+}

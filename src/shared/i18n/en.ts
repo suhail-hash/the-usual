@@ -39,7 +39,6 @@ export const en = {
   'usual.watchOut': 'Watch out',
   'usual.save': 'Save today’s cut',
   'usual.saveFirst': 'Save the first cut',
-  'usual.photoFrom': 'Photo from {date}',
 
   'cut.new': 'Save today’s cut',
   'cut.edit': 'Edit cut',
@@ -65,7 +64,6 @@ export const en = {
   'side.left': 'Left',
   'side.back': 'Back',
   'side.right': 'Right',
-  'side.photo': '{name}, {side}',
 
   'area.top': 'Top',
   'area.sides': 'Sides',
@@ -130,6 +128,10 @@ export const en = {
 
   'photo.add': 'Add a photo',
   'photo.change': 'Change photo',
+  'photo.open': 'Open photo: {side}',
+  'photo.viewer': 'Photos of {name}',
+  'photo.of': 'Photo: {side}',
+  'photo.choose.several': 'Pick several at once for the empty sides',
   'photo.sheet': 'Photo of the client',
   'photo.take': 'Take a photo',
   'photo.take.hint': 'Opens your camera',

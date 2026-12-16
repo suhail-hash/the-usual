@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Cut } from '../../shared/db/db'
-import { photosForUsual, probablyNext, visitInterval } from './cutRules'
+import { photosForUsual, probablyNext, spreadOverSides, visitInterval } from './cutRules'
 
 const day = (n: number) => n * 86_400_000
 const cut = (id: string, onDay: number, photoIds: Cut['photoIds'] = {}): Cut => ({
@@ -28,4 +28,9 @@ test('fills missing sides from the newest other visit', () => {
   const usual = cut('usual', 10, { front: 'own' })
   const cuts = [usual, cut('old', 1, { back: 'old-back' }), cut('new', 20, { front: 'x', back: 'new-back' })]
   expect(photosForUsual(usual, cuts)).toEqual({ front: { photoId: 'own' }, back: { photoId: 'new-back', takenAt: day(20) } })
+})
+
+test('several photos fill the tapped side, then the empty ones', () => {
+  expect(spreadOverSides(['a', 'b'], 'left', ['front'])).toEqual({ placed: [['left', 'a'], ['back', 'b']], next: 'right' })
+  expect(spreadOverSides(['a', 'b', 'c'], 'right', ['front', 'left'])).toEqual({ placed: [['right', 'a'], ['back', 'b']], next: undefined })
 })

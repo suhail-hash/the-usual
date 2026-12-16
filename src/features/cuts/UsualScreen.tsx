@@ -5,7 +5,7 @@ import { t } from '../../shared/i18n/t'
 import { Button } from '../../shared/ui/Button'
 import { Icon, type IconName } from '../../shared/ui/Icon'
 import { useGoBack } from '../../shared/ui/useGoBack'
-import { AngleViewer } from './components/AngleViewer'
+import { PhotoCards } from './components/PhotoCards'
 import { SettingTile } from './components/SettingTile'
 import { photosForUsual } from './cutRules'
 import { useClientCuts } from './useClientCuts'
@@ -27,15 +27,20 @@ export function UsualScreen() {
     : t('usual.none.title')
 
   return (
-    <main className="mx-auto min-h-dvh max-w-md pb-[calc(7rem+env(safe-area-inset-bottom))]">
-      <AngleViewer name={client.name} details={details} photos={photos} />
-      <nav className="absolute inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] mx-auto flex max-w-md gap-2 px-4">
-        <RoundButton icon="back" label={t('back')} onClick={goBack} className="me-auto" />
+    <main className="mx-auto min-h-dvh max-w-md px-5 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-[calc(7rem+env(safe-area-inset-bottom))]">
+      <header className="mb-3 flex items-center gap-2">
+        <RoundButton icon="back" label={t('back')} onClick={goBack} />
+        <div className="min-w-0 flex-1 ps-1">
+          <h1 dir="auto" className="truncate text-2xl leading-tight">{client.name}</h1>
+          <p className="truncate text-sm text-muted">{details}</p>
+        </div>
         <RoundButton icon="edit" label={t('editClient.open', { name: client.name })} onClick={() => navigate(`/clients/${clientId}/edit`)} />
         {cuts.length > 0 && <RoundButton icon="clock" label={t('past.title')} onClick={() => navigate(`/clients/${clientId}/cuts`)} />}
-      </nav>
+      </header>
 
-      <section className="relative -mt-8 rounded-t-[1.875rem] bg-bg px-5 pt-5">
+      <PhotoCards name={client.name} photos={photos} />
+
+      <section className="pt-5">
         {usual ? (
           <Settings usual={usual} />
         ) : (
@@ -84,13 +89,13 @@ function Settings({ usual }: { usual: Cut }) {
   )
 }
 
-function RoundButton({ icon, label, onClick, className = '' }: { icon: IconName; label: string; onClick: () => void; className?: string }) {
+function RoundButton({ icon, label, onClick }: { icon: IconName; label: string; onClick: () => void }) {
   return (
     <button
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`grid size-11 place-items-center rounded-full border border-white/25 bg-green-900/45 text-white backdrop-blur-md ${className}`}
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-white"
     >
       <Icon name={icon} />
     </button>

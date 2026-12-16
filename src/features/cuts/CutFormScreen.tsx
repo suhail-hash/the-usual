@@ -8,11 +8,11 @@ import { ErrorMessage } from '../../shared/ui/ErrorMessage'
 import { Icon } from '../../shared/ui/Icon'
 import { Screen } from '../../shared/ui/Screen'
 import { useGoBack } from '../../shared/ui/useGoBack'
-import { areaColour } from './components/areaColour'
 import { PhotoSlots } from './components/PhotoSlots'
+import { SettingRow } from './components/SettingRow'
 import { SettingSheet } from './components/SettingSheet'
 import type { ClientCuts } from './cutRepo'
-import { describe, KINDS, startValue } from './cutValues'
+import { KINDS, startValue } from './cutValues'
 import { fromDateInput, toDateInput } from './dateInput'
 import { useClientCuts } from './useClientCuts'
 import { useCutForm } from './useCutForm'
@@ -37,7 +37,12 @@ function CutForm({ data, cut }: { data: ClientCuts; cut?: Cut }) {
   const alreadyUsual = cut !== undefined && cut.id === usual?.id
 
   function openArea(next: Area) {
-    if (!draft.settings[next]) change({ settings: { ...draft.settings, [next]: startValue(KINDS[next][0]!) } })
+    if (!draft.settings[next]) {
+      const kind = KINDS[next][0]!
+      change({ settings: { ...draft.settings, [next]: startValue(kind) } })
+      // Numbers get their plus and minus in the list itself, so nothing needs to open.
+      if (kind === 'guard' || kind === 'length') return
+    }
     setArea(next)
     setSheetOpen(true)
   }
@@ -54,29 +59,15 @@ function CutForm({ data, cut }: { data: ClientCuts; cut?: Cut }) {
         <section>
           <h2 className="mb-2 text-xl">{t('cut.settings')}</h2>
           <ul className="divide-y divide-line rounded-[1.375rem] bg-white px-4">
-            {AREAS.map((one) => {
-              const value = draft.settings[one]
-              const shown = value && describe(value)
-              return (
-                <li key={one}>
-                  <button type="button" onClick={() => openArea(one)} className="flex min-h-15 w-full items-center gap-3 text-start">
-                    <span className={`h-8 w-2 rounded-full ${areaColour[one]}`} />
-                    <span className="flex-1">
-                      <span className="block font-semibold">{t(`area.${one}`)}</span>
-                      {shown?.detail && <span className="block text-sm text-muted">{shown.detail}</span>}
-                    </span>
-                    {shown ? (
-                      <span dir="auto" className="font-display text-xl font-bold">{shown.text}</span>
-                    ) : (
-                      <span className="flex items-center gap-1 font-semibold text-green-600">
-                        <Icon name="plus" className="size-5" />
-                        {t('cut.notSet')}
-                      </span>
-                    )}
-                  </button>
-                </li>
-              )
-            })}
+            {AREAS.map((one) => (
+              <SettingRow
+                key={one}
+                area={one}
+                value={draft.settings[one]}
+                onChange={(value) => change({ settings: { ...draft.settings, [one]: value } })}
+                onOpen={() => openArea(one)}
+              />
+            ))}
           </ul>
         </section>
 

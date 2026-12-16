@@ -28,7 +28,9 @@ export function ClientForm({ startName, savedPhotoId, saveLabel, saving, failed,
   const previewUrl = useBlobUrl(photo?.full)
   const preparing = photoStatus === 'preparing'
 
-  async function handlePick(file: File) {
+  async function handlePick([file]: File[]) {
+    if (!file) return
+    setSheetOpen(false)
     setPhotoStatus('preparing')
     try {
       setPhoto(await preparePhoto(file))

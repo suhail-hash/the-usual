@@ -23,6 +23,7 @@ const shapes = {
   close: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   back: <path d="m15 6-6 6 6 6" className="rtl:-scale-x-100 origin-center" />,
+  forward: <path d="m9 6 6 6-6 6" className="rtl:-scale-x-100 origin-center" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="9" />

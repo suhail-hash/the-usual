@@ -50,6 +50,19 @@ export function formatLength(mm: number) {
   return `${Math.round(mm) / 10} cm`
 }
 
+/** One step more (1) or less (-1). Undefined at the end of the range, or when there are no steps. */
+export function stepValue(value: CutValue, step: 1 | -1): CutValue | undefined {
+  if (value.kind === 'guard') {
+    const guard = nextGuard(value.guard, step)
+    return guard === undefined ? undefined : { ...value, guard }
+  }
+  if (value.kind === 'length') {
+    const mm = nextLength(value.mm, step)
+    return mm === undefined ? undefined : { ...value, mm }
+  }
+  return undefined
+}
+
 /** The large text and the small explanation for one setting. */
 export function describe(value: CutValue): { text: string; detail: string } {
   switch (value.kind) {
