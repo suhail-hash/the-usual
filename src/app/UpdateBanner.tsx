@@ -21,7 +21,7 @@ export function UpdateBanner() {
   return (
     <div
       role="status"
-      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center justify-between gap-4 rounded-3xl bg-green-900 py-3 ps-5 pe-3 text-white shadow-xl"
+      className="fixed inset-x-4 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center justify-between gap-4 rounded-3xl bg-green-900 py-3 ps-5 pe-3 text-white shadow-xl"
     >
       <span>{t('update.ready')}</span>
       <button

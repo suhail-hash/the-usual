@@ -1,32 +1,80 @@
+import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { useNavigate } from 'react-router'
 import { t } from '../../shared/i18n/t'
+import { Button } from '../../shared/ui/Button'
 import { Icon } from '../../shared/ui/Icon'
+import { ClientGrid } from './components/ClientGrid'
+import { EmptyClients } from './components/EmptyClients'
+import { SearchPanel } from './components/SearchPanel'
+import { useClients } from './useClients'
 
 export function ClientsScreen() {
-  return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-      <h1 className="py-2 text-[2rem] leading-tight">{t('clients.title')}</h1>
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <div className="mb-2 flex items-center gap-2.5 text-green-600" aria-hidden="true">
-          <EmptyPhoto className="h-23 w-19" />
-          <EmptyPhoto className="h-33 w-28 bg-green-100">
-            <Icon name="camera" className="size-9" />
-          </EmptyPhoto>
-          <EmptyPhoto className="h-23 w-19" />
-        </div>
-        <h2 className="text-[2rem] leading-tight">{t('clients.empty.title')}</h2>
-        <p className="max-w-80 text-lg text-muted">{t('clients.empty.text')}</p>
-      </div>
-      <p className="text-center text-sm text-muted">
-        {t('app.version')} {__APP_VERSION__}
-      </p>
-    </main>
-  )
-}
+  const clients = useClients()
+  const [searching, setSearching] = useState(false)
+  const searchInput = useRef<HTMLInputElement>(null)
+  const navigate = useNavigate()
 
-function EmptyPhoto({ className, children }: { className: string; children?: React.ReactNode }) {
+  function openSearch() {
+    // iPhones only open the keyboard during the tap itself, so the field must exist right away.
+    flushSync(() => setSearching(true))
+    searchInput.current?.focus()
+    window.scrollTo(0, 0)
+  }
+
   return (
-    <div className={`grid place-items-center rounded-2xl border-2 border-dashed border-green-200 ${className}`}>
-      {children}
-    </div>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(8rem+env(safe-area-inset-bottom))]">
+      {searching && clients ? (
+        <SearchPanel clients={clients} inputRef={searchInput} onClose={() => setSearching(false)} />
+      ) : (
+        <>
+          <h1 className="py-2 text-[2rem] leading-tight">{t('clients.title')}</h1>
+          {clients?.length === 0 && <EmptyClients />}
+          {clients && clients.length > 0 && (
+            <>
+              <div className="mt-4 mb-3.5 flex items-baseline justify-between">
+                <h2 className="text-xl">{t('clients.recent')}</h2>
+                <span className="text-sm text-muted">{t('clients.count', { count: clients.length })}</span>
+              </div>
+              <ClientGrid clients={clients} />
+            </>
+          )}
+          <p className="mt-8 text-center text-sm text-muted">
+            {t('app.version')} {__APP_VERSION__}
+          </p>
+        </>
+      )}
+
+      {!searching && clients && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 bg-linear-to-t from-bg from-55% to-transparent pt-11 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+          <div className="pointer-events-auto mx-auto flex max-w-md gap-2.5 px-5">
+            {clients.length === 0 ? (
+              <Button icon="camera" onClick={() => navigate('/clients/new')}>
+                {t('clients.empty.add')}
+              </Button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={openSearch}
+                  className="flex h-15 flex-1 items-center gap-3 rounded-full bg-white px-5.5 text-lg text-muted shadow-lg shadow-green-900/15"
+                >
+                  <Icon name="search" className="size-6 text-green-600" />
+                  {t('search.label')}
+                </button>
+                <button
+                  type="button"
+                  aria-label={t('clients.add')}
+                  onClick={() => navigate('/clients/new')}
+                  className="grid size-15 place-items-center rounded-full bg-green-600 text-white shadow-lg shadow-green-900/25 transition-transform active:scale-95"
+                >
+                  <Icon name="camera" />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </main>
   )
 }

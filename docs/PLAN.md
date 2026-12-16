@@ -1,6 +1,6 @@
 # The Usual: plan for version 1
 
-Status: approved. Milestone 1 in progress.
+Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 is being tested.
 Design: private Figma file "The Usual".
 Look to build: `design/new-look/index.html`. It replaces the Figma version of home, the usual and photos, and sets the style for the other screens.
 
@@ -166,6 +166,11 @@ Install guide, empty screens, animations, sample clients for showing it, README.
 Learn: final checks before a release.
 - [ ] Scrolling stays smooth with 100 clients.
 - [ ] A fresh install makes sense without an explanation.
+
+### 7. Move to Cloudflare Pages
+Own address for the app, and the option of a private repository. Data does not follow to a new address, so move it with a backup from milestone 4.
+Learn: choosing where an app lives, moving users safely.
+- [ ] The app installs from the new address and the backup restores there.
 
 If the day runs short, 1 to 4 already make a useful app.
 
