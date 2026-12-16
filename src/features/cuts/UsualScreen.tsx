@@ -8,6 +8,7 @@ import { useGoBack } from '../../shared/ui/useGoBack'
 import { CutDetails } from './components/CutDetails'
 import { PhotoCards } from './components/PhotoCards'
 import { photosForUsual } from './cutRules'
+import { useJustSaved } from './justSaved'
 import { useClientCuts } from './useClientCuts'
 
 export function UsualScreen() {
@@ -15,6 +16,7 @@ export function UsualScreen() {
   const data = useClientCuts(clientId)
   const navigate = useNavigate()
   const goBack = useGoBack('/')
+  const justSaved = useJustSaved(clientId)
 
   if (data === null) return <Navigate to="/" replace />
   if (!data) return null
@@ -55,9 +57,19 @@ export function UsualScreen() {
       </section>
 
       <BottomBar>
-        <Button data-tour="new-cut" icon="check" onClick={() => navigate(`/clients/${clientId}/cuts/new`)}>
-          {usual ? t('usual.save') : t('usual.saveFirst')}
-        </Button>
+        {justSaved ? (
+          <>
+            <p role="status" className="rise mx-auto flex items-center gap-2 rounded-full bg-mint px-4 py-2 font-semibold text-green-900">
+              <Icon name="check" className="size-5" />
+              {t('usual.saved')}
+            </p>
+            <Button onClick={goBack}>{t('done')}</Button>
+          </>
+        ) : (
+          <Button data-tour="new-cut" icon="plus" onClick={() => navigate(`/clients/${clientId}/cuts/new`)}>
+            {usual ? t('usual.newCut') : t('usual.firstCut')}
+          </Button>
+        )}
       </BottomBar>
     </main>
   )

@@ -7,6 +7,7 @@ import { ErrorMessage } from '../../shared/ui/ErrorMessage'
 import { Screen } from '../../shared/ui/Screen'
 import { useGoBack } from '../../shared/ui/useGoBack'
 import { CutFields } from '../cuts/components/CutFields'
+import { markSaved } from '../cuts/justSaved'
 import { useCutDraft } from '../cuts/useCutDraft'
 import { NameField } from './components/NameField'
 import { useClientActions } from './useClientActions'
@@ -29,7 +30,9 @@ export function NewClientScreen() {
       return
     }
     const saved = await add(name, form.draft)
-    if (saved) navigate(`/clients/${saved.result.id}`, { replace: true })
+    if (!saved) return
+    markSaved(saved.result.id)
+    navigate(`/clients/${saved.result.id}`, { replace: true })
   }
 
   return (

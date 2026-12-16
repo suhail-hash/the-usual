@@ -10,6 +10,7 @@ import { Screen } from '../../shared/ui/Screen'
 import { useGoBack } from '../../shared/ui/useGoBack'
 import { CutFields } from './components/CutFields'
 import type { ClientCuts } from './cutRepo'
+import { markSaved } from './justSaved'
 import { useClientCuts } from './useClientCuts'
 import { useCutForm } from './useCutForm'
 
@@ -72,7 +73,9 @@ function CutForm({ data, cut }: { data: ClientCuts; cut?: Cut }) {
           icon="check"
           disabled={form.preparing || saving}
           onClick={async () => {
-            if (await save()) goBack()
+            if (!(await save())) return
+            if (!cut) markSaved(client.id)
+            goBack()
           }}
         >
           {form.preparing ? t('photo.preparing') : saving ? t('cut.saving') : t('cut.save')}
