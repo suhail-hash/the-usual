@@ -24,6 +24,7 @@ export function SettingRow({ area, value, onChange, onOpen }: Props) {
       <button
         type="button"
         aria-label={`${name}: ${label}`}
+        data-tour={`${area}-${by === 1 ? 'more' : 'less'}`}
         disabled={!next}
         onClick={() => next && onChange(next)}
         className="grid size-11 shrink-0 place-items-center rounded-full bg-green-100 text-green-600 active:scale-95 disabled:opacity-35"

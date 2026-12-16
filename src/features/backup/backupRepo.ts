@@ -1,4 +1,4 @@
-import { db } from '../../shared/db/db'
+import { db, isSample } from '../../shared/db/db'
 import { packPhoto, unpackPhoto } from '../../shared/photos/photoRepo'
 import { writeBackup, type BackupData } from './backupFile'
 import { whatIsMissing } from './backupRules'
@@ -8,7 +8,14 @@ export async function createBackup(): Promise<Blob> {
   const [clients, cuts, photos] = await db.transaction('r', db.clients, db.cuts, db.photos, () =>
     Promise.all([db.clients.toArray(), db.cuts.toArray(), db.photos.toArray()]),
   )
-  return writeBackup({ savedAt: Date.now(), clients, cuts, photos: photos.map(unpackPhoto) })
+  // Sample clients are only for trying the app, so they stay out.
+  const real = {
+    savedAt: Date.now(),
+    clients: clients.filter((client) => !isSample(client.id)),
+    cuts: cuts.filter((cut) => !isSample(cut.clientId)),
+    photos: photos.map(unpackPhoto),
+  }
+  return writeBackup({ ...real, ...whatIsMissing(real, { clientIds: new Set(), cutIds: new Set() }) })
 }
 
 export { readBackup } from './backupFile'

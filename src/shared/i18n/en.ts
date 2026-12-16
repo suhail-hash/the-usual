@@ -150,6 +150,40 @@ export const en = {
   'photo.choose.hint': 'Old photos work too',
   'photo.preparing': 'Getting the photo ready…',
   'photo.failed': 'That photo couldn’t be opened. Try another one.',
+
+  'install.title': 'Put The Usual on your phone',
+  'install.text': 'It gets its own icon, opens full screen and works without internet. It’s free.',
+  'install.button': 'Install',
+  'install.done': 'Done. Open The Usual from your home screen.',
+  'install.ios.1': 'Tap the Share button. If you don’t see it, tap ••• first.',
+  'install.ios.2': 'Scroll down and tap “Add to Home Screen”, then “Add”.',
+  'install.android.1': 'Open the ⋮ menu of the browser.',
+  'install.android.2': 'Tap “Install app” or “Add to Home screen”.',
+  'install.open': 'Open The Usual from your home screen.',
+  'install.ios.hint': 'Opened this link inside another app, such as WhatsApp? Open it in Safari first.',
+  'install.android.hint': 'Opened this link inside another app, such as WhatsApp? Open it in Chrome first.',
+  'install.skip': 'Continue in the browser',
+
+  'welcome.title': 'Never forget a haircut',
+  'welcome.text': 'Names, photos and the exact cut of your regulars, always in your pocket.',
+  'welcome.tour': 'Show me around',
+  'guide.open': 'Show me around',
+  'guide.next': 'Next',
+  'guide.skip': 'Skip',
+
+  'tour.end': 'End tour',
+  'tour.face': 'Marcus is back and wants “the usual”. Tap his face.',
+  'tour.usual': 'There it is: every setting, plus your note to self.',
+  'tour.newCut': 'You cut his hair again today. Tap here to save it.',
+  'tour.change': 'The usual is already filled in. He wants the top a little longer, so tap +.',
+  'tour.save': 'That’s all. Tap to save.',
+  'tour.past': 'His older cuts are in here, with their photos.',
+  'tour.add': 'Someone new in the chair? Start here. All you need is a name.',
+  'tour.settings': 'Your clients exist only on this phone. Save a backup in here now and then. Marcus and the other made-up clients leave now.',
+
+  'samples.add': 'Try it with sample clients',
+  'samples.here': 'Some of these clients are made up.',
+  'samples.remove': 'Remove them',
 } satisfies Record<string, Text>
 
 export type TextKey = keyof typeof en

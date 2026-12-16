@@ -10,6 +10,10 @@ export interface Client {
   usualCutId?: string
 }
 
+/** Ids of the made-up clients start with this. */
+export const SAMPLE = 'sample-'
+export const isSample = (clientId: string) => clientId.startsWith(SAMPLE)
+
 export const AREAS = ['top', 'sides', 'fade', 'neckline', 'beard'] as const
 export type Area = (typeof AREAS)[number]
 

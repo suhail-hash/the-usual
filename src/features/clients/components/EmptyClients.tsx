@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { t } from '../../../shared/i18n/t'
+import { SampleButton } from '../../samples/SampleButton'
 import { Icon } from '../../../shared/ui/Icon'
 
 export function EmptyClients() {
@@ -14,6 +15,7 @@ export function EmptyClients() {
       </div>
       <h2 className="text-[2rem] leading-tight">{t('clients.empty.title')}</h2>
       <p className="max-w-80 text-lg text-muted">{t('clients.empty.text')}</p>
+      <SampleButton />
     </div>
   )
 }

@@ -55,6 +55,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .appear {
+    animation: appear 0.2s ease-out backwards;
+  }
+  @keyframes appear {
+    from { opacity: 0; }
+  }
+  .pulse {
+    animation: pulse 1.3s ease-out infinite;
+  }
+  @keyframes pulse {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.06); opacity: 0; }
+  }
   .rise {
     animation: rise 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }

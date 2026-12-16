@@ -49,6 +49,14 @@ const shapes = {
       <circle cx="8" cy="16" r="3" />
     </>
   ),
+  share: <path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2" />,
+  addSquare: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <path d="M8 12h8M12 8v8" />
+    </>
+  ),
+  menu: <path d="M12 5h.01M12 12h.01M12 19h.01" />,
   save: <path d="M12 4v11m-4-4 4 4 4-4M5 20h14" />,
   restore: <path d="M12 15V4M8 8l4-4 4 4M5 20h14" />,
 } satisfies Record<string, ReactNode>

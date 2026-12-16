@@ -68,6 +68,7 @@ function CutForm({ data, cut }: { data: ClientCuts; cut?: Cut }) {
       <BottomBar>
         <ErrorMessage>{problem ? t('cut.failed', { reason: problem }) : form.photoFailed ? t('photo.failed') : undefined}</ErrorMessage>
         <Button
+          data-tour="save-cut"
           icon="check"
           disabled={form.preparing || saving}
           onClick={async () => {

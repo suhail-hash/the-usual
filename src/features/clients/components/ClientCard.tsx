@@ -8,7 +8,8 @@ const photoShape = 'mb-2 aspect-[1/1.08] w-full rounded-[1.25rem]'
 export function ClientCard({ summary }: { summary: ClientSummary }) {
   const { client, lastCutAt, facePhotoId: photoId } = summary
   return (
-    <li className="min-w-0">
+    // Cards outside the screen are not drawn, which keeps long lists smooth.
+    <li className="min-w-0 [contain-intrinsic-size:auto_11rem] [content-visibility:auto]">
       <Link to={`/clients/${client.id}`} className="block rounded-[1.25rem] transition-transform active:scale-97">
       {photoId ? (
         <SavedPhoto id={photoId} size="thumb" alt="" className={photoShape} />

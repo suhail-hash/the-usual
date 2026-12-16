@@ -19,7 +19,7 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: {
         // Everything listed here is stored on the phone at install time.
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png}'],
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,jpg}'],
         // Alexandria is only used for Arabic letters. The other two fonts cover the rest.
         globIgnores: ['**/*vietnamese*', '**/alexandria-latin*'],
       },

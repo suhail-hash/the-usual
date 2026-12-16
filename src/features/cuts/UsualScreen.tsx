@@ -27,7 +27,7 @@ export function UsualScreen() {
     : t('usual.none.title')
 
   return (
-    <main className="mx-auto min-h-dvh max-w-md px-5 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-[calc(7rem+env(safe-area-inset-bottom))]">
+    <main className="appear mx-auto min-h-dvh max-w-md px-5 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-[calc(7rem+env(safe-area-inset-bottom))]">
       <header className="mb-3 flex items-center gap-2">
         <RoundButton icon="back" label={t('back')} onClick={goBack} />
         <div className="min-w-0 flex-1 ps-1">
@@ -35,12 +35,12 @@ export function UsualScreen() {
           <p className="truncate text-sm text-muted">{details}</p>
         </div>
         <RoundButton icon="edit" label={t('editClient.open', { name: client.name })} onClick={() => navigate(`/clients/${clientId}/edit`)} />
-        {cuts.length > 0 && <RoundButton icon="clock" label={t('past.title')} onClick={() => navigate(`/clients/${clientId}/cuts`)} />}
+        {cuts.length > 0 && <RoundButton tour="past-cuts" icon="clock" label={t('past.title')} onClick={() => navigate(`/clients/${clientId}/cuts`)} />}
       </header>
 
       <PhotoCards name={client.name} photos={photos} />
 
-      <section className="pt-5">
+      <section data-tour="usual" className="pt-5">
         {usual ? (
           <>
             <h2 className="mb-3 text-2xl">{t('usual.title')}</h2>
@@ -55,7 +55,7 @@ export function UsualScreen() {
       </section>
 
       <BottomBar>
-        <Button icon="check" onClick={() => navigate(`/clients/${clientId}/cuts/new`)}>
+        <Button data-tour="new-cut" icon="check" onClick={() => navigate(`/clients/${clientId}/cuts/new`)}>
           {usual ? t('usual.save') : t('usual.saveFirst')}
         </Button>
       </BottomBar>
@@ -63,11 +63,12 @@ export function UsualScreen() {
   )
 }
 
-function RoundButton({ icon, label, onClick }: { icon: IconName; label: string; onClick: () => void }) {
+function RoundButton({ icon, label, tour, onClick }: { icon: IconName; label: string; tour?: string; onClick: () => void }) {
   return (
     <button
       type="button"
       aria-label={label}
+      data-tour={tour}
       onClick={onClick}
       className="grid size-11 shrink-0 place-items-center rounded-full bg-white"
     >

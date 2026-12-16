@@ -6,6 +6,7 @@ import { Button } from '../../shared/ui/Button'
 import { Icon } from '../../shared/ui/Icon'
 import { BackupReminder } from '../backup/BackupReminder'
 import { probablyNext } from '../cuts/cutRules'
+import { SampleBanner } from '../samples/SampleBanner'
 import { ClientGrid } from './components/ClientGrid'
 import { EmptyClients } from './components/EmptyClients'
 import { NextClientHero } from './components/NextClientHero'
@@ -27,7 +28,7 @@ export function ClientsScreen() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(8rem+env(safe-area-inset-bottom))]">
+    <main className="appear mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(8rem+env(safe-area-inset-bottom))]">
       {searching && clients ? (
         <SearchPanel clients={clients} inputRef={searchInput} onClose={() => setSearching(false)} />
       ) : (
@@ -37,6 +38,7 @@ export function ClientsScreen() {
             <button
               type="button"
               aria-label={t('settings.title')}
+              data-tour="settings"
               onClick={() => navigate('/settings')}
               className="grid size-11 shrink-0 place-items-center rounded-full bg-white"
             >
@@ -44,6 +46,7 @@ export function ClientsScreen() {
             </button>
           </div>
           {clients && <BackupReminder clients={clients.map(({ client }) => client)} />}
+          {clients && <SampleBanner clients={clients.map(({ client }) => client)} />}
           {clients?.length === 0 && <EmptyClients />}
           {clients && clients.length > 0 && (
             <>
@@ -81,6 +84,7 @@ export function ClientsScreen() {
                 <button
                   type="button"
                   aria-label={t('clients.add')}
+                  data-tour="add-client"
                   onClick={() => navigate('/clients/new')}
                   className="grid size-15 place-items-center rounded-full bg-green-600 text-white shadow-lg shadow-green-900/25 transition-transform active:scale-95"
                 >
