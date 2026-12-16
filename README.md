@@ -2,7 +2,7 @@
 
 A regular sits down and says "like always". The barber doesn't remember what that was. This app does: it keeps a name, a few photos and the cut.
 
-**Open it on your phone: https://suhail-hash.github.io/the-usual/**
+**Open it on your phone: https://the-usual-barber.pages.dev/**
 
 ## What it does
 
@@ -31,7 +31,7 @@ npm run dev
 | `npm run build` | Checks the types and makes the finished app in `dist` |
 | `npm run preview` | Serves `dist`, including offline use |
 
-Every push to `main` runs the tests and then puts the new version online.
+On every push to `main`, Cloudflare Pages runs the tests and then puts the new version online.
 
 ## How it is built
 

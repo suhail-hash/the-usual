@@ -1,6 +1,6 @@
 # The Usual: plan for version 1
 
-Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestones 3 and 4 are online and work on the phone. Milestone 5 is online. Milestone 6 is online and stays smooth with 100 clients on the iPhone. Milestone 7 is in progress: the app builds for both addresses.
+Status: approved. Milestone 1 works on an iPhone (Android untested). Milestone 2 works there too. Milestones 3 and 4 are online and work on the phone. Milestone 5 is online. Milestone 6 is online and stays smooth with 100 clients on the iPhone. Milestone 7 is done: the app lives at https://the-usual-barber.pages.dev.
 Design: private Figma file "The Usual".
 Look to build: `design/new-look/index.html`. It replaces the Figma version of home, the usual and photos, and sets the style for the other screens.
 
@@ -14,7 +14,7 @@ It is a free personal project with no outside requirements, built in about a day
 
 - A web app installed from a link, with its own icon, on iPhone and Android.
 - All data stays on the phone. No accounts, no server, no Supabase, no domain.
-- Free hosting on GitHub Pages.
+- Free hosting on Cloudflare Pages.
 - Languages: English, Arabic (right to left) and German.
 - A splash screen and light animations.
 
@@ -36,12 +36,12 @@ Version 1 fails if it is slower than asking the client, or if a barber loses cli
 |---|---|
 | Screens | React, TypeScript, Vite |
 | Styling | Tailwind CSS, with the colours and fonts from Figma |
-| Moving between screens | React Router, with `#` addresses because GitHub Pages cannot redirect unknown paths |
+| Moving between screens | React Router, with `#` addresses chosen when the app was on GitHub Pages, which cannot redirect unknown paths |
 | Data | IndexedDB through Dexie |
 | Icon and offline use | vite-plugin-pwa |
 | Animation | CSS only |
 | Tests | Vitest for the data and backup code |
-| Hosting | GitHub Pages, updated by GitHub Actions on each push |
+| Hosting | Cloudflare Pages, which tests, builds and publishes each push to `main` |
 
 ## What gets saved
 
